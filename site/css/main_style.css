@@ -1,0 +1,561 @@
+/* 전체 화면과 가장자리 그라데이션 */
+main,
+main:after,
+#white {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+/* 팝업을 닫고 사물로 포커스가 돌아올 때 장면 내부 스크롤 방지 */
+main {
+  overflow: clip;
+}
+main:after {
+  content: "";
+  background:
+    linear-gradient(#050a0ecc, transparent 19%, transparent 68%, #06090be6 95%),
+    radial-gradient(ellipse, transparent 54%, #060a0d66);
+}
+
+/* 장면 크기와 중앙 정렬 */
+.stage {
+  position: absolute;
+  width: max(100vw, 177.78vh);
+  aspect-ratio: 16/9;
+  left: 50%;
+  top: 50%;
+  margin-left: min(-50vw, -88.89vh);
+  margin-top: min(-28.125vw, -50vh);
+  background-size: 100% 100%;
+  container-type: inline-size;
+}
+
+/* 승강장 배경과 제목 장식 */
+#platform {
+  background-image: url(../img/platform.webp);
+}
+.title {
+  position: absolute;
+  text-align: center;
+  top: 16%;
+  width: 100%;
+  text-shadow: 0 2px 10px #130d06;
+  color: #ffe9bf;
+}
+.ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1cqw;
+  color: #ffc579;
+  font-size: 1.55cqw;
+}
+.ornament:before,
+.ornament:after {
+  content: "";
+  width: 6cqw;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #ffc579);
+}
+.ornament:after {
+  rotate: 180deg;
+}
+h1 {
+  font:
+    normal 9cqw/1.1 Georgia,
+    "Times New Roman",
+    serif;
+  letter-spacing: -0.045em;
+  margin: 0.15cqw 0 1cqw;
+}
+.name {
+  font:
+    bold 1.45cqw Georgia,
+    "Pretendard",
+    serif;
+  letter-spacing: 0.28em;
+}
+.name span {
+  font: normal 1.05cqw Georgia;
+  letter-spacing: 0.34em;
+  border-left: 1px solid #e0b67a;
+  padding-left: 1.4em;
+  margin-left: 0.7em;
+}
+
+/* 열차와 좌우 출입문 */
+#train,
+#left,
+#right {
+  background-image: url(../img/train.webp);
+}
+#train {
+  transform: translateX(-102%);
+}
+#opening {
+  position: absolute;
+  inset: 19.6% 37.1% 17.3% 37.45%;
+  overflow: hidden;
+  border-radius: 10% 10% 0 0;
+  box-shadow: inset 0 0 16px black;
+}
+#opening div {
+  position: absolute;
+  inset: 0;
+}
+#inside,
+#cabin {
+  background: url(../img/cabin.webp) center/cover;
+}
+#inside {
+  filter: brightness(1.35);
+  box-shadow: inset 0 0 45px #311909;
+}
+#opening #left,
+#opening #right {
+  width: 50%;
+  background-size: 786% 158.5%;
+  background-position: 42.9% 53.1%;
+}
+#opening #right {
+  left: 50%;
+  background-position: 57.5% 53.1%;
+}
+#cabin,
+#white {
+  opacity: 0;
+}
+#white {
+  background: white;
+  z-index: 5;
+}
+body:has(#white[style*="opacity: 1"]) :is(header, nav) {
+  visibility: hidden;
+}
+
+/* 상단 메뉴 */
+header {
+  position: fixed;
+  inset: 4vh 3.5vw auto;
+  display: flex;
+  justify-content: space-between;
+  /* 버튼 사이의 빈 공간은 뒤쪽 사물 터치를 허용 */
+  pointer-events: none;
+}
+header button {
+  pointer-events: auto;
+}
+#home {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font: 21px Georgia;
+  letter-spacing: 0.04em;
+}
+#skip {
+  font-size: 14px;
+}
+
+/* 탑승 안내와 하단 노선도 */
+#board,
+nav {
+  position: fixed;
+  left: 50%;
+  translate: -50% 0;
+}
+#board {
+  bottom: 15%;
+  display: grid;
+  justify-items: center;
+  gap: 9px;
+  font-size: 14px;
+  letter-spacing: 0.08em;
+}
+i {
+  width: 20px;
+  height: 31px;
+  border: 1.6px solid;
+  border-radius: 14px;
+  display: block;
+}
+i:after {
+  content: "";
+  display: block;
+  width: 2px;
+  height: 7px;
+  background: currentColor;
+  margin: 5px auto;
+  animation: wheel 1.8s infinite;
+}
+@keyframes wheel {
+  80%,
+  100% {
+    transform: translateY(9px);
+    opacity: 0;
+  }
+}
+nav {
+  display: flex;
+  width: min(92%, 820px);
+  bottom: 4%;
+}
+nav button {
+  flex: 1;
+  position: relative;
+  padding: 10px 0 3px;
+  font-size: 14px;
+  letter-spacing: 0.05em;
+}
+nav button:before {
+  content: "";
+  display: block;
+  margin: 0 auto 13px;
+  border: 1.5px solid #e5c79f;
+  background: #191a19;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+nav button:not(:last-child):after {
+  content: "";
+  height: 1px;
+  background: #e5c79f99;
+  position: absolute;
+  width: calc(100% - 13px);
+  left: calc(50% + 6.5px);
+  top: 16px;
+}
+nav [aria-current] {
+  color: #ffc376;
+  font-weight: bold;
+}
+nav [aria-current]:before {
+  background: #ffdaa1;
+  box-shadow:
+    0 0 0 4px #d6854166,
+    0 0 16px 5px #ff952e;
+}
+
+/* 세로 화면의 제목과 메뉴, 모션 감소 */
+@media (max-aspect-ratio: 1/1) {
+  .title {
+    scale: min(1, 0.7);
+    top: 21%;
+  }
+  #home {
+    font-size: 16px;
+  }
+  nav button,
+  #skip {
+    font-size: 12px;
+  }
+  #board {
+    white-space: nowrap;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* 열차 모서리와 승강장 안개, 먼지 */
+#train {
+  border-radius: 4% 4% 0 0;
+  box-shadow: 12px 4px 35px #000a;
+}
+#platform:after,
+.dust {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+#platform:after {
+  background:
+    radial-gradient(ellipse at 20% 72%, #ffe5bb22, transparent 30%),
+    radial-gradient(ellipse at 80% 72%, #ffd79522, transparent 23%);
+  animation: fog 12s infinite alternate ease-in-out;
+}
+@keyframes fog {
+  to {
+    translate: 8% -4%;
+    opacity: 0.45;
+  }
+}
+.dust {
+  inset: -15%;
+  background:
+    radial-gradient(1.5px 1.5px at 23% 70%, #ffe4aa, transparent) 0 0/227px
+      151px,
+    radial-gradient(2px 2px at 64% 24%, #ffca80, transparent) 0 0/311px 205px;
+  animation: float 17s infinite alternate linear;
+}
+@keyframes float {
+  to {
+    translate: 7% -10%;
+    opacity: 0.35;
+  }
+}
+
+/* 객실 창밖의 빛 */
+#cabin:before {
+  content: "";
+  position: absolute;
+  inset: 13% 37% 56% 42%;
+  background: repeating-linear-gradient(
+      90deg,
+      transparent 0 110px,
+      #ffb55677 115px 128px,
+      transparent 135px 250px
+    )
+    0 55%/500px 8% repeat-x;
+  filter: blur(6px);
+  animation: pass 4s infinite linear;
+}
+@keyframes pass {
+  to {
+    background-position: -500px 55%;
+  }
+}
+
+/* 프로젝트, 기록실, 햇살 배경 */
+#projects.loaded {
+  background-image: url(../img/projects.webp);
+}
+#archive.loaded {
+  background-image: url(../img/archive.webp);
+}
+#exit.loaded {
+  background-image: url(../img/exit.webp);
+}
+.loaded .walker {
+  background: url(../img/walker.webp) center/contain no-repeat;
+  position: absolute;
+  left: 60%;
+  width: 20%;
+  height: 34%;
+  transform-origin: center bottom;
+  filter: drop-shadow(0 4px 3px #261505aa);
+}
+
+/* 환승문 원본 1672 × 941의 가로 840 지점에서 좌우 분리 */
+
+#transit {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  container-type: size;
+}
+#transit div {
+  --car-width: max(102cqw, 277cqh);
+  --seam: calc(var(--car-width) * 840 / 1672);
+  width: 50%;
+  background: url(../img/transit.png) no-repeat;
+  background-size: var(--car-width) auto;
+  background-position: calc(50cqw - var(--seam)) 52%;
+  translate: calc(-1 * var(--gap)) 0;
+  overflow: hidden;
+  position: relative;
+}
+#transit div + div {
+  translate: var(--gap) 0;
+  background-position-x: calc(0px - var(--seam));
+}
+#transit div:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, #ffae503d, transparent);
+  translate: var(--pass) 0;
+}
+
+/* 장면 확대 */
+.stage.loaded {
+  transition: transform 0.45s;
+}
+.zoomed {
+  transform: scale(1.36);
+}
+
+/* 사물 선택 버튼과 설명 */
+.spot {
+  position: absolute;
+  pointer-events: auto;
+  background-repeat: no-repeat;
+  transition:
+    filter 0.35s,
+    transform 0.45s;
+  display: grid;
+  place-items: center;
+}
+.spot:before {
+  content: "+";
+  color: #fff4d6;
+  font: 21px/28px Arial;
+  width: 28px;
+  height: 28px;
+  background: #34200ecd;
+  border: 1px solid;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 5px #ffbf5344,
+    0 0 20px #ffb348;
+}
+.spot span {
+  position: absolute;
+  top: calc(50% + 28px);
+  white-space: nowrap;
+  background: #171411ef;
+  padding: 7px 12px;
+  border: 1px solid #b48c5e;
+  border-radius: 4px;
+}
+:where(.stage:not(#cabin))
+  .spot:where(:not(.drawer, .mail)):is(:hover, :focus-visible, :active, .selected),
+.spot.poster {
+  background-image: inherit;
+  filter: brightness(1.25);
+  box-shadow: 0 0 26px #ffb65e88;
+}
+
+/* 포스터와 책, 화면 호버 */
+.spot.poster {
+  filter: none;
+  box-shadow: none;
+}
+.spot.poster:is(:hover, :focus-visible, :active, .selected) {
+  filter: brightness(1.22);
+}
+.poster span {
+  top: 103%;
+  font:
+    bold 18px Georgia,
+    "Pretendard",
+    serif;
+}
+.poster:before {
+  align-self: end;
+  margin-bottom: 10%;
+}
+.book:is(:hover, :focus-visible, :active, .selected) {
+  box-shadow: none !important;
+}
+.screen:is(:hover, :focus-visible, :active, .selected) {
+  background-color: #bdfafc;
+  background-blend-mode: screen;
+  border-radius: 16%;
+}
+#archive.zoomed .book:focus {
+  background-image: inherit;
+  transform: perspective(400px) rotateX(58deg);
+  transform-origin: top;
+}
+
+/* 장면별 안내와 버튼 */
+aside {
+  position: fixed;
+  bottom: 13%;
+  width: 100%;
+  text-align: center;
+  text-shadow:
+    0 2px 5px #000,
+    0 0 12px black;
+  pointer-events: none;
+}
+aside > div:not([hidden]) {
+  padding: 36px 10px 8px;
+  background: linear-gradient(transparent, #06090be6);
+}
+/* HTML 줄바꿈 공백을 없애고 버튼 여백만 유지 */
+aside > div {
+  font-size: 0;
+}
+aside p,
+aside button {
+  font-size: 15px;
+}
+aside h2 {
+  font: 26px Georgia;
+  margin: 0;
+}
+aside p {
+  margin: 8px 0;
+  line-height: 1.6;
+}
+aside button,
+dialog button,
+dialog a {
+  display: inline-block;
+  pointer-events: auto;
+  padding: 10px 15px;
+  margin: 3px;
+  border: 1px solid #be9e72;
+  background: #151616db;
+  color: #ffeacb;
+  border-radius: 4px;
+  text-decoration: none;
+}
+
+/* 상세 팝업과 배경 */
+dialog {
+  width: min(620px, 92vw);
+  max-height: 82dvh;
+  padding: 0;
+  border: 1px solid #b68d5a;
+  border-radius: 8px;
+  background: #fff2dc;
+  color: #2b201a;
+  line-height: 1.85;
+  word-break: keep-all;
+}
+dialog[open] {
+  animation: reveal 0.38s both;
+}
+@keyframes reveal {
+  from {
+    opacity: 0;
+    translate: 0 20px;
+  }
+}
+dialog::backdrop {
+  background: #080c0fac;
+}
+dialog form {
+  position: sticky;
+  top: 6px;
+  float: right;
+  margin-right: 6px;
+}
+/* 팝업 닫기 버튼 */
+dialog form button {
+  width: 40px;
+  height: 40px;
+  font-size: 24px;
+  padding: 0;
+  line-height: 1;
+}
+dialog article {
+  padding: clamp(24px, 5vw, 48px);
+}
+dialog h2 {
+  font:
+    bold 32px Georgia,
+    "Pretendard",
+    serif;
+  margin: 4px 0 20px;
+}
+dialog small {
+  color: #835127;
+  font: 17px Georgia;
+}
+dialog img,
+video {
+  display: block;
+  width: 100%;
+  max-height: 45vh;
+  object-fit: contain;
+  margin-top: 20px;
+}

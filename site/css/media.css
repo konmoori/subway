@@ -1,0 +1,129 @@
+/* 화면 비율과 높이에 따른 배치 */
+@media (min-aspect-ratio: 4/3) {
+  aside > div:not(:last-child) button {
+    display: none;
+  }
+  aside > div:first-child button:is(:nth-of-type(1), :nth-of-type(4)) {
+    display: inline-block;
+  }
+  aside > div:nth-child(2) {
+    padding-top: 12px;
+  }
+}
+@media (max-aspect-ratio: 4/3) {
+  .stage.loaded {
+    width: 100vw;
+    margin: -28.125vw 0 0 -50vw;
+    top: 40%;
+    mask-image: linear-gradient(transparent, black 9%, black 90%, transparent);
+  }
+  aside {
+    bottom: 15%;
+  }
+  aside p {
+    font-size: 14px;
+    word-break: keep-all;
+  }
+  aside button {
+    font-size: 14px;
+    padding: 11px;
+  }
+}
+/* 작은 화면에서도 사물 위에 선택 표시와 이름을 유지 */
+@media (max-width: 700px), (max-aspect-ratio: 4/3) {
+  .spot::before {
+    width: clamp(20px, 4vw, 26px);
+    height: clamp(20px, 4vw, 26px);
+    font-size: 17px;
+    line-height: 1;
+    display: grid;
+    place-items: center;
+    box-shadow:
+      0 0 0 3px #ffbf5344,
+      0 0 12px #ffb348;
+  }
+  .spot span {
+    top: calc(50% + 17px);
+    padding: 4px 6px;
+    font-size: clamp(11px, 2.6vw, 14px);
+    line-height: 1.2;
+  }
+  .poster span {
+    top: 103%;
+  }
+  /* 가까운 사물은 이름을 위아래로 분산 */
+  .girl span {
+    right: calc(50% + 17px);
+    top: auto;
+  }
+  .mail span {
+    top: auto;
+    bottom: calc(50% + 17px);
+  }
+  #cabin .book span {
+    translate: 6% 0;
+  }
+  .mail span {
+    translate: 18% 0;
+  }
+}
+@media (max-aspect-ratio: 3/4) {
+  #platform {
+    width: 180vw;
+    margin: -50.625vw 0 0 -90vw;
+    top: 44%;
+    mask-image: linear-gradient(transparent, black 9%, black 90%, transparent);
+  }
+  .title {
+    scale: 1;
+    top: 17%;
+  }
+  .name {
+    font-size: 2cqw;
+  }
+  .name span {
+    font-size: 1.5cqw;
+  }
+  .stage.loaded {
+    top: 33%;
+  }
+  aside {
+    bottom: 17%;
+  }
+  aside > div:not([hidden]) {
+    padding-top: 12px;
+  }
+}
+@media (min-aspect-ratio: 2/1) {
+  .stage {
+    width: 100vw;
+    height: 100vh;
+    margin: -50vh 0 0 -50vw;
+  }
+  .title {
+    font-size: 1vh;
+    top: 13%;
+  }
+  h1 {
+    font-size: 16vh;
+  }
+}
+@media (max-height: 520px) {
+  aside p,
+  aside h2 {
+    display: none;
+  }
+  aside {
+    bottom: 16%;
+  }
+  aside button {
+    font-size: 12px;
+    padding: 5px;
+  }
+  nav {
+    bottom: 1%;
+  }
+  #board {
+    bottom: 18%;
+  }
+}

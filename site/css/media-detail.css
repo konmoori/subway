@@ -1,0 +1,29 @@
+/* 햇살 장면과 세로 화면의 최종 크기 */
+@media (min-aspect-ratio: 4/3) {
+  #exit.loaded {
+    width: 100vw;
+    height: 100vh;
+    margin: -50vh 0 0 -50vw;
+    background-size: 100% 100%;
+  }
+  aside > div:first-child button,
+  aside > div:last-child button:nth-of-type(-n + 2) {
+    display: none !important;
+  }
+}
+@media (max-aspect-ratio: 3/4) {
+  .stage.loaded {
+    width: 110vw;
+    margin: -31vw 0 0 -55vw;
+    top: 35%;
+  }
+  #platform {
+    width: 199vw;
+    margin: -56vw 0 0 -99.5vw;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .spot {
+    transform: none !important;
+  }
+}

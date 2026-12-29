@@ -1,0 +1,46 @@
+/* 기본 글꼴 */
+@font-face {
+  font-family: "Pretendard";
+  src: url("../fonts/pretendard.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+/* 공통 여백과 버튼, 키보드 포커스 */
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #0b1012;
+  color: #fff0d3;
+  font:
+    15px "Pretendard",
+    Arial,
+    sans-serif;
+  height: 900vh;
+  scrollbar-width: none;
+}
+html {
+  scrollbar-width: none;
+}
+button,
+a {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+button {
+  background: none;
+  border: none;
+  padding: 0;
+  text-shadow: 0 2px 5px black;
+}
+button:hover,
+a:hover {
+  color: #ffcd7e;
+}
+:focus-visible {
+  outline: 3px solid #ffbc53;
+  outline-offset: 4px;
+}

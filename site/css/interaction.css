@@ -1,0 +1,230 @@
+.loaded:where(:not(#cabin)) .spot.selected:where(:not(.drawer, .mail)) {
+  background-image: inherit;
+  transition: transform 0.52s;
+}
+#archive.zoomed .book.selected {
+  transform: perspective(480px) rotateX(73deg);
+  transform-origin: top;
+  box-shadow: 0 32px 3px #fbebc7;
+}
+
+/* 객실 사물 위에 선택 버튼 유지 */
+
+#cabin.layered {
+  background: url(../img/cabin-empty.webp) center/100% 100% no-repeat;
+}
+#cabin .cutout {
+  position: absolute;
+  pointer-events: none;
+  transition:
+    transform 0.48s cubic-bezier(0.2, 0.75, 0.3, 1),
+    filter 0.4s;
+}
+
+/* 객실 사물별 회전 기준과 호버 */
+.part_girl {
+  transform-origin: 50% 70%;
+  --motion: rotate(-1.8deg) translateY(-0.45%);
+}
+.part_bag {
+  transform-origin: 50% 95%;
+  --motion: translateY(-3%) rotate(2deg);
+}
+.part_book {
+  transform-origin: 15% 77%;
+  --motion: translateY(-3%) rotate(-1.6deg);
+}
+.part_ad {
+  transform-origin: 50% 3%;
+  --motion: scale(1.025);
+}
+.part_ring {
+  transform-origin: 50% 4%;
+  --motion: rotate(7deg);
+}
+.part_girl,
+.part_bag,
+.part_book {
+  filter: drop-shadow(0 4px 4px #200c0385);
+}
+#cabin .spot {
+  z-index: 1;
+}
+@media (hover: hover) and (pointer: fine) {
+  #cabin:has(.girl:hover) .part_girl,
+  #cabin:has(.bag:hover) .part_bag,
+  #cabin:has(.book:hover) .part_book,
+  #cabin:has(.ad:hover) .part_ad,
+  #cabin:has(.ring:hover) .part_ring {
+    transform: var(--motion);
+    filter: brightness(1.07) drop-shadow(0 5px 4px #1c0c065c);
+  }
+  #cabin:has(.ring:hover) .part_ring {
+    animation: hang 1.15s ease-in-out;
+  }
+}
+/* 손잡이는 터치와 키보드 선택에도 같은 방향으로 흔들림 */
+#cabin:has(.ring:is(:focus-visible, :active, .selected)) .part_ring {
+  animation: hang 1.15s ease-in-out;
+}
+@keyframes hang {
+  0% {
+    transform: rotate(0);
+  }
+  32% {
+    transform: rotate(12deg);
+  }
+  68% {
+    transform: rotate(-4deg);
+  }
+  100% {
+    transform: rotate(7deg);
+  }
+}
+#cabin:has(.girl:is(:focus-visible, .selected, :active)) .part_girl,
+#cabin:has(.bag:is(:focus-visible, .selected, :active)) .part_bag,
+#cabin:has(.book:is(:focus-visible, .selected, :active)) .part_book,
+#cabin:has(.ring:is(:focus-visible, .selected, :active)) .part_ring,
+#cabin:has(.ad:is(:focus-visible, .selected, :active)) .part_ad {
+  transform: var(--motion);
+  filter: brightness(1.07) drop-shadow(0 5px 4px #1c0c065c);
+}
+@media (prefers-reduced-motion: reduce) {
+  #cabin .cutout {
+    transform: none !important;
+    transition: none;
+  }
+}
+
+/* 객실 사물별 조명 범위 */
+#cabin .spot {
+  isolation: isolate;
+  --light: ellipse 50% 48% at 50% 50%;
+  --offset: 0 -4%;
+}
+#cabin .girl {
+  --light: ellipse 44% 31% at 53% 32%;
+}
+#cabin .ring {
+  --light: ellipse 50% 28% at 50% 71%;
+  --offset: 5% 0;
+}
+#cabin .bag {
+  --light: ellipse 43% 43% at 55% 44%;
+}
+#cabin .book {
+  --light: ellipse 43% 49% at 50% 50%;
+  --offset: 8% 0;
+}
+#cabin .ad {
+  --light: ellipse 49% 50% at 50% 48%;
+}
+#cabin .spot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background: radial-gradient(var(--light), #ffdf934f, transparent 100%);
+  opacity: 0;
+  translate: var(--offset);
+  transition:
+    opacity 0.32s,
+    translate 0.55s ease-out;
+}
+#cabin .spot::before,
+#cabin .spot span {
+  transition:
+    transform 0.35s,
+    box-shadow 0.35s,
+    border-color 0.35s;
+}
+#cabin .spot:is(:focus-visible, :active, .selected)::after {
+  opacity: 1;
+  translate: 0;
+}
+#cabin .spot:focus-visible {
+  outline-offset: 1px;
+}
+@media (hover: hover) and (pointer: fine) {
+  #cabin .spot:hover::after {
+    opacity: 1;
+    translate: 0;
+  }
+}
+/* 선택 표시와 이름표는 누르거나 키보드로 접근해도 강조 */
+#cabin .spot:is(:hover, :active, :focus-visible, .selected)::before {
+  transform: translateY(-3px) scale(1.1);
+  box-shadow:
+    0 0 0 5px #ffbf5366,
+    0 0 24px #ffb348;
+}
+#cabin .spot:is(:hover, :active, :focus-visible, .selected) span {
+  transform: translateY(-3px);
+  border-color: #ffda99;
+}
+@media (prefers-reduced-motion: reduce) {
+  #cabin .spot::after,
+  #cabin .spot::before,
+  #cabin .spot span {
+    transition: none;
+    transform: none;
+    translate: none;
+  }
+}
+/* 팝업이 사물 반응을 가리지 않도록 배경과 본문을 함께 늦게 표시 */
+@media (prefers-reduced-motion: no-preference) {
+  body:has(.spot.selected) dialog[open] {
+    --preview_time: 0.32s;
+    animation-delay: var(--preview_time);
+  }
+  body:has(.spot.selected) dialog[open]::backdrop {
+    animation: dim_scene 0.38s var(--preview_time) both;
+  }
+}
+@keyframes dim_scene {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* 기록실 서랍과 우편함 움직임 */
+.station_part {
+  position: absolute;
+  pointer-events: none;
+}
+.part_drawer,
+.part_mail {
+  transition:
+    transform 0.48s cubic-bezier(0.2, 0.75, 0.3, 1),
+    filter 0.4s;
+}
+.part_drawer {
+  --open: translateY(13%) scale(1.055);
+  transform-origin: 50% 0;
+}
+.part_mail {
+  --open: perspective(90cqw) rotateY(-29deg);
+  transform-origin: 6% 50%;
+}
+@media (hover: hover) and (pointer: fine) {
+  #archive:has(.drawer:hover) .part_drawer,
+  #exit:has(.mail:hover) .part_mail {
+    transform: var(--open);
+    filter: brightness(1.13) drop-shadow(0 4px 3px #170800ac);
+  }
+}
+#archive:has(.drawer:is(:focus-visible, :active, .selected)) .part_drawer,
+#exit:has(.mail:is(:focus-visible, :active, .selected)) .part_mail {
+  transform: var(--open);
+  filter: brightness(1.13) drop-shadow(0 4px 3px #170800ac);
+}
+@media (prefers-reduced-motion: reduce) {
+  .station_part {
+    transform: none !important;
+    transition: none;
+  }
+}

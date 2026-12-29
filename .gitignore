@@ -1,0 +1,10 @@
+node_modules/
+.env*
+private/
+*.key
+*.pem
+*.log
+*.pdf
+*.mp4
+*.zip
+tests/output/

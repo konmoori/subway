@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>지효경 | Portfolio Journey</title>
+    <link rel="icon" href="data:," />
+    <link rel="preload" href="fonts/pretendard.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="css/reset.css" />
+    <link rel="stylesheet" href="css/main_style.css" />
+    <link rel="stylesheet" href="css/media.css" />
+    <link rel="stylesheet" href="css/interaction.css" />
+    <link rel="stylesheet" href="css/media-detail.css" />
+  </head>
+  <body>
+    <main>
+      <section id="platform" class="stage">
+        <div class="title">
+          <div class="ornament">✦</div>
+          <h1>Portfolio</h1>
+          <div class="name">지효경 <span>JI HYO KYUNG</span></div>
+        </div>
+      </section>
+      <div id="train" class="stage">
+        <div id="opening">
+          <div id="inside"></div>
+          <div id="left"></div>
+          <div id="right"></div>
+        </div>
+      </div>
+      <!-- 자기소개 -->
+      <section id="cabin" class="stage" aria-labelledby="cabinTitle" hidden>
+        <button type="button" class="spot girl" aria-haspopup="dialog">
+          <span>자기소개</span>
+        </button>
+        <button type="button" class="spot ring" aria-haspopup="dialog">
+          <span>디자인 역량</span>
+        </button>
+        <button type="button" class="spot ad" aria-haspopup="dialog">
+          <span>도구와 AI</span>
+        </button>
+        <button type="button" class="spot bag" aria-haspopup="dialog">
+          <span>경력과 교육</span>
+        </button>
+        <button type="button" class="spot book" aria-haspopup="dialog">
+          <span>성장 이야기</span>
+        </button>
+      </section>
+
+      <!-- 프로젝트 -->
+      <section id="projects" class="stage" aria-labelledby="projectsTitle" hidden>
+        <button type="button" class="spot poster" aria-haspopup="dialog">
+          <span>주합</span>
+        </button>
+        <button type="button" class="spot poster" aria-haspopup="dialog">
+          <span>MMCA</span>
+        </button>
+        <button type="button" class="spot poster" aria-haspopup="dialog">
+          <span>뚜벅</span>
+        </button>
+      </section>
+
+      <!-- 아카이브 -->
+      <section id="archive" class="stage" aria-labelledby="archiveTitle" hidden>
+        <button type="button" class="spot drawer" aria-haspopup="dialog">
+          <span>실무 디자인</span>
+        </button>
+        <button type="button" class="spot book" aria-haspopup="dialog">
+          <span>개인 디자인</span>
+        </button>
+        <button type="button" class="spot screen" aria-haspopup="dialog">
+          <span>영상 콘텐츠</span>
+        </button>
+      </section>
+
+      <!-- 종착역 -->
+      <section id="exit" class="stage" aria-labelledby="exitTitle" hidden>
+        <div class="walker"></div>
+        <button type="button" class="spot mail" aria-haspopup="dialog">
+          <span>연락처</span>
+        </button>
+        <button type="button" class="spot letter" aria-haspopup="dialog">
+          <span>이력서</span>
+        </button>
+      </section>
+      <div class="dust"></div>
+      <div id="transit">
+        <div></div>
+        <div></div>
+      </div>
+      <div id="white"></div>
+    </main>
+    <!-- 장면별 안내와 바로가기 -->
+    <aside>
+      <div id="cabinPanel" hidden>
+        <h2 id="cabinTitle">About Me</h2>
+        <p>디자이너 지효경</p>
+        <button type="button" aria-haspopup="dialog">자기소개</button>
+        <button type="button" aria-haspopup="dialog">디자인 역량</button>
+        <button type="button" aria-haspopup="dialog">도구와 AI</button>
+        <button type="button" aria-haspopup="dialog">경력과 교육</button>
+        <button type="button" aria-haspopup="dialog">성장 이야기</button>
+      </div>
+      <div id="projectsPanel" hidden>
+        <h2 id="projectsTitle">Team Projects</h2>
+        <button type="button" aria-haspopup="dialog">주합</button>
+        <button type="button" aria-haspopup="dialog">MMCA</button>
+        <button type="button" aria-haspopup="dialog">뚜벅</button>
+      </div>
+      <div id="archivePanel" hidden>
+        <h2 id="archiveTitle">Design Archive</h2>
+        <button type="button" aria-haspopup="dialog">실무 디자인</button>
+        <button type="button" aria-haspopup="dialog">개인 디자인</button>
+        <button type="button" aria-haspopup="dialog">영상 콘텐츠</button>
+      </div>
+      <div id="exitPanel" hidden>
+        <h2 id="exitTitle">Contact</h2>
+        <p>함께해 주셔서 감사합니다. 다음 역에서 새로운 이야기를 시작해요.</p>
+        <button type="button" aria-haspopup="dialog">연락처</button>
+        <button type="button" aria-haspopup="dialog">이력서</button>
+        <button type="button" data-stop="0">처음으로</button>
+        <button type="button" data-stop="2">프로젝트 다시 보기</button>
+      </div>
+    </aside>
+
+    <!-- 공통 상세 팝업 -->
+    <dialog aria-labelledby="detail">
+      <form method="dialog"><button aria-label="닫기">×</button></form>
+      <article>
+        <small></small>
+        <h2 id="detail"></h2>
+        <strong></strong>
+        <p class="detail_description"></p>
+        <section data-field="role" hidden>
+          <h3>담당 역할</h3>
+          <p></p>
+        </section>
+        <section data-field="contribution" hidden>
+          <h3>기여 내용</h3>
+          <p></p>
+        </section>
+        <section data-field="tools" hidden>
+          <h3>사용 도구</h3>
+          <p></p>
+        </section>
+        <section data-field="education" hidden>
+          <h3>교육</h3>
+          <p></p>
+        </section>
+        <section data-field="certificates" hidden>
+          <h3>자격증</h3>
+          <p></p>
+        </section>
+        <!-- 항목마다 달라지는 미디어와 링크 -->
+        <div class="detail_media"></div>
+      </article>
+    </dialog>
+    <header>
+      <button id="home" aria-label="출발역">
+        <svg
+          width="29"
+          height="32"
+          viewBox="0 0 30 34"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.7"
+        >
+          <rect x="4" y="3" width="22" height="23" rx="5" />
+          <path d="M4 9h22M4 18h22M15 9v9M10 26l-6 6m16-6 6 6M7 30h16M12 6h6" />
+          <circle cx="9" cy="22" r="1" />
+          <circle cx="21" cy="22" r="1" />
+        </svg>Portfolio Line
+      </button>
+      <button id="skip">인트로 건너뛰기　»</button>
+    </header>
+    <button id="board"><i></i>스크롤하여 탑승하기</button>
+    <nav aria-label="노선도">
+      <button type="button">출발역</button>
+      <button type="button">자기소개</button>
+      <button type="button">프로젝트</button>
+      <button type="button">아카이브</button>
+      <button type="button">종착역</button>
+    </nav>
+    <script src="vendor/gsap.js"></script>
+    <script src="vendor/scroll-trigger.js"></script>
+    <script type="module" src="js/motion.js"></script>
+  </body>
+</html>
