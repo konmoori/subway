@@ -8,7 +8,12 @@ p.on('console',m=>{if(m.type()==='error')console.error(m.text())})
 p.on('response',r=>{if(!r.ok()) console.error(r.url())})
 await p.goto('http://127.0.0.1:4187/')
 for(const t of [0,.45,1.3,2,2.65,3,3.75,4.5,5.25,6,6.75,7.5,8,1.3,0]){
- await p.evaluate(t=>scrollTo(0,t*innerHeight),t)
+ // 정차 구간을 포함한 실제 스크롤 위치에서 장면을 확인한다.
+ await p.evaluate(t => {
+  const hold = Number(getComputedStyle(document.body).getPropertyValue('--station_hold'))
+  const passed = [3, 4.5, 6].filter(stop => stop < t).length
+  scrollTo(0, innerHeight * (t + hold * passed))
+ }, t)
  await p.waitForTimeout(580)
  await p.screenshot({path:'tests/output/'+t+'.jpg'})
 }

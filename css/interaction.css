@@ -2,11 +2,6 @@
   background-image: inherit;
   transition: transform 0.52s;
 }
-#archive.zoomed .book.selected {
-  transform: perspective(480px) rotateX(73deg);
-  transform-origin: top;
-  box-shadow: 0 32px 3px #fbebc7;
-}
 
 /* 객실 사물 위에 선택 버튼 유지 */
 

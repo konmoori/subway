@@ -7,9 +7,9 @@
 - 실제 기여 범위, 상세 설명, 작업 파일, 링크, 경력 기간, 자격증, 디자인 입문 계기, 공개용 연락처와 PDF는 미제공이다. 연락처와 이력서는 미등록 상태로 안내한다. 실무 원본이나 가상 리디자인은 싣지 않았다.
 
 ## 출처 및 공개 전 점검
-- site/img 전부 OpenAI 이미지 생성 도구로 텍스트에서 새로 제작했다. [이용 약관](https://openai.com/policies/terms-of-use/)의 콘텐츠 권리 조항은 적용 법률 범위에서 당사자 간 결과물 권리를 정한다. 독점성, 타인의 권리나 저작권 성립을 보증하지 않는다. 공개 전 이용 계정의 적용 조건과 유사성, 상표 및 공개 범위를 다시 확인한다.
-- site/vendor는 [GSAP](https://github.com/greensock/GSAP) 3.15.1의 gsap.min.js와 ScrollTrigger.min.js 파일명만 변경했다. [표준 라이선스](https://gsap.com/community/standard-license/)에 따른 상업용 웹사이트 사용. 고지 유지, 경쟁 노코드 애니메이션 제작 도구로 전용하지 않는다. 독립 라이브러리 재판매나 수정 배포 계획 없음.
-- [Playwright Core](https://github.com/microsoft/playwright) 1.66.1 Apache-2.0은 로컬 테스트 전용이다. [Pretendard Variable 1.3.9](https://github.com/orioncactus/pretendard/tree/v1.3.9)는 SIL OFL 1.1에 따라 원본 그대로 site/fonts에 라이선스와 함께 포함했다. Georgia는 시스템 글꼴이다. 음악, 외부 영상, GLB를 배포하지 않는다.
+- img 전부 OpenAI 이미지 생성 도구로 텍스트에서 새로 제작했다. [이용 약관](https://openai.com/policies/terms-of-use/)의 콘텐츠 권리 조항은 적용 법률 범위에서 당사자 간 결과물 권리를 정한다. 독점성, 타인의 권리나 저작권 성립을 보증하지 않는다. 공개 전 이용 계정의 적용 조건과 유사성, 상표 및 공개 범위를 다시 확인한다.
+- vendor는 [GSAP](https://github.com/greensock/GSAP) 3.15.1의 gsap.min.js와 ScrollTrigger.min.js 파일명만 변경했다. [표준 라이선스](https://gsap.com/community/standard-license/)에 따른 상업용 웹사이트 사용. 고지 유지, 경쟁 노코드 애니메이션 제작 도구로 전용하지 않는다. 독립 라이브러리 재판매나 수정 배포 계획 없음.
+- [Playwright Core](https://github.com/microsoft/playwright) 1.66.1 Apache-2.0은 로컬 테스트 전용이다. [Pretendard Variable 1.3.9](https://github.com/orioncactus/pretendard/tree/v1.3.9)는 SIL OFL 1.1에 따라 원본 그대로 fonts에 라이선스와 함께 포함했다. Georgia는 시스템 글꼴이다. 음악, 외부 영상, GLB를 배포하지 않는다.
 - 회사 및 팀의 공개 동의와 기여 범위, 인물 및 고객 정보, PDF 숨은 텍스트·메타데이터, 영상별 소스·음악·글꼴과 제작 당시 Suno 및 Google Vids 계정 조건을 자료 수령 뒤 확인한다. 권리 불명 자료는 제외한다. 비밀 키, 내부 자료 및 개인 원본은 공개 폴더에 넣지 않는다. 배포 전 Git 이력과 산출물을 재검사한다.
 
 ## Edge 검증

@@ -18,7 +18,9 @@ body {
     15px "Pretendard",
     Arial,
     sans-serif;
-  height: 900vh;
+  /* 자기소개·프로젝트·아카이브에 각각 추가할 스크롤 거리 (1 = 화면 높이) */
+  --station_hold: 0.6;
+  height: calc(900vh + 300vh * var(--station_hold));
   scrollbar-width: none;
 }
 html {

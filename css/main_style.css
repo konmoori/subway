@@ -448,11 +448,6 @@ nav [aria-current]:before {
   background-blend-mode: screen;
   border-radius: 16%;
 }
-#archive.zoomed .book:focus {
-  background-image: inherit;
-  transform: perspective(400px) rotateX(58deg);
-  transform-origin: top;
-}
 
 /* 장면별 안내와 버튼 */
 aside {
@@ -466,8 +461,29 @@ aside {
   pointer-events: none;
 }
 aside > div:not([hidden]) {
+  --panel_shade: #06090be6;
   padding: 36px 10px 8px;
-  background: linear-gradient(transparent, #06090be6);
+  background: linear-gradient(transparent, var(--panel_shade));
+  animation: panel_fade_in 0.45s ease-in-out both;
+}
+/* 장면이 열리면 하단 문구와 배경을 함께 표시 */
+@keyframes panel_fade_in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+/* 안내 문구 아래에서 배경만 서서히 투명해지도록 연결 */
+aside > div:not([hidden])::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  height: 8vh;
+  background: linear-gradient(var(--panel_shade), transparent);
 }
 /* HTML 줄바꿈 공백을 없애고 버튼 여백만 유지 */
 aside > div {

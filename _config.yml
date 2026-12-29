@@ -1,0 +1,12 @@
+# GitHub Pages 루트 배포에서 개발용 파일과 로컬 자료 제외
+exclude:
+  - AGENTS.md
+  - README.md
+  - docs/
+  - tests/
+  - private/
+  - node_modules/
+  - package.json
+  - package-lock.json
+  - serve.cjs
+  - portfolio.zip

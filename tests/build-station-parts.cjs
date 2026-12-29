@@ -59,7 +59,7 @@ async function build([src,kind,x,y,w,h,d]){
    const src='data:image/png;base64,'+fs.readFileSync('private/'+source+'.png').toString('base64')
    const images=await page.evaluate(build,[src,kind,...coords])
    for(const [i,suffix] of ['front','inside'].entries()){
-    fs.writeFileSync('site/img/'+kind+'-'+suffix+'.png',Buffer.from(images[i].split(',')[1],'base64'))
+    fs.writeFileSync('img/'+kind+'-'+suffix+'.png',Buffer.from(images[i].split(',')[1],'base64'))
    }
   }
  }finally{await browser.close()}

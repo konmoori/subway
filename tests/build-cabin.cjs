@@ -103,7 +103,7 @@ async function extract(src){
   const layers=await page.evaluate(extract,'data:image/png;base64,'+fs.readFileSync('private/cabin.png').toString('base64'))
   for(const [name,url] of Object.entries(layers)){
    const ext=name==='empty'?'webp':'png'
-   fs.writeFileSync('site/img/cabin-'+name+'.'+ext,Buffer.from(url.split(',')[1],'base64'))
+   fs.writeFileSync('img/cabin-'+name+'.'+ext,Buffer.from(url.split(',')[1],'base64'))
   }
  }finally{await browser.close()}
 })()

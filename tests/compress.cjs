@@ -16,7 +16,7 @@ const data=await p.evaluate(async name=>{
  ctx.drawImage(img,0,0)
  return [canvas.toDataURL('image/webp',.91).split(',')[1],img.width,img.height,ctx.getImageData(0,0,1,1).data[3]]
 },'data:image/png;base64,'+require('fs').readFileSync('private/'+name+'.png').toString('base64'))
-require('fs').writeFileSync('site/img/'+name+'.webp',Buffer.from(data.shift(),'base64'))
+require('fs').writeFileSync('img/'+name+'.webp',Buffer.from(data.shift(),'base64'))
 console.log(name,data)
 }
 }finally{await browser.close()}

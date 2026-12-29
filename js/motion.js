@@ -1,11 +1,32 @@
 import { travel } from "./scenes.js";
 gsap.registerPlugin(ScrollTrigger);
 const stops = [0, 3, 4.5, 6, 8];
+const stations = stops.slice(1, 4);
+const hold = Number(getComputedStyle(document.body).getPropertyValue("--station_hold"));
+const total = 8 + stations.length * hold;
+
+// 정차 구간에서만 모션 진행을 멈춰 문과 계단의 이동 속도를 유지한다.
+function motionTime(distance) {
+  for (const station of stations) {
+    distance -= gsap.utils.clamp(0, hold, distance - station);
+  }
+  return distance;
+}
+
+// 노선도와 자동 정차는 앞서 지나온 역의 추가 거리까지 포함한다.
+function scrollDistance(time) {
+  return time + stations.filter((station) => station < time).length * hold;
+}
+
+function scrollPosition(time) {
+  return (document.documentElement.scrollHeight - innerHeight) * scrollDistance(time) / total;
+}
+
 const nav = document.querySelector("nav");
 function go(i) {
-  scrollTo(0, ((document.documentElement.scrollHeight - innerHeight) * stops[i]) / 8);
+  scrollTo(0, scrollPosition(stops[i]));
   driver.scrollTrigger.update();
-  driver.progress(stops[i] / 8);
+  driver.progress(scrollDistance(stops[i]) / total);
   render(stops[i]);
 }
 // 노선도와 종착역의 이동 버튼 연결
@@ -45,26 +66,23 @@ function render(t) {
 }
 const state = { t: 0 };
 const driver = gsap.to(state, {
-  t: 8,
+  t: total,
   ease: "none",
-  onUpdate: () => render(state.t),
+  onUpdate: () => render(motionTime(state.t)),
   scrollTrigger: { start: 0, end: "max", scrub: reduced.matches ? true : 0.35 },
 });
-render(state.t);
-// Complete a station change if scrolling stops while the doors obscure the view.
+render(motionTime(state.t));
+// 문이 화면을 가린 채 멈추면 가까운 쪽으로 이동한다.
 let settleTimer;
 addEventListener("scroll", () => {
   clearTimeout(settleTimer);
   if (reduced.matches) return;
   settleTimer = setTimeout(() => {
-    const t = (8 * scrollY) / (document.documentElement.scrollHeight - innerHeight);
+    const t = motionTime(total * scrollY / (document.documentElement.scrollHeight - innerHeight));
     const mid = [3.75, 5.25, 6.75].find((n) => Math.abs(t - n) < 0.54);
     if (mid && !document.querySelector("dialog[open]")) {
       scrollTo({
-        top:
-          ((mid + (t >= mid ? 0.57 : -0.57)) *
-            (document.documentElement.scrollHeight - innerHeight)) /
-          8,
+        top: scrollPosition(mid + (t >= mid ? 0.57 : -0.57)),
         behavior: "smooth",
       });
     }

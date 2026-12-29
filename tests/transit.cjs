@@ -12,7 +12,12 @@ const before=process.argv.includes('--before')
   p.on('response',r=>{if(r.status()>=400)errors.push(r.url())})
   await p.goto('http://127.0.0.1:4187/')
   async function sample(t,label){
-   await p.evaluate(t=>scrollTo(0,innerHeight*t),t)
+   // 기존 모션 지점에 앞선 역들의 정차 거리를 더한다.
+   await p.evaluate(t => {
+    const hold = Number(getComputedStyle(document.body).getPropertyValue('--station_hold'))
+    const passed = [3, 4.5, 6].filter(stop => stop < t).length
+    scrollTo(0, innerHeight * (t + hold * passed))
+   }, t)
    await p.waitForTimeout(440)
    const data=await p.evaluate(()=>{
     const [a,b]=document.querySelectorAll('#transit div')
