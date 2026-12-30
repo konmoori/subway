@@ -223,3 +223,41 @@
     transition: none;
   }
 }
+
+/* 모달 뒤의 하단 문구와 종착역 이동 버튼을 함께 반투명하게 표시 */
+body:has(dialog[open]) aside :is(h2, p, button[data-stop]) {
+  opacity: 0.3;
+}
+@media (prefers-reduced-motion: no-preference) {
+  aside :is(h2, p, button[data-stop]) {
+    transition: opacity 0.38s ease;
+  }
+}
+
+/* 승차권을 읽는 동안 사물 표시와 바로가기 숨김 */
+body:has(.ticket[open], .cert_sign[open]) #cabin .spot {
+  visibility: hidden;
+}
+body:has(.ticket[open], .cert_sign[open]) #cabinPanel button {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cert_sign[open] {
+    animation: lower_sign 0.58s cubic-bezier(0.2, 0.8, 0.32, 1.1) both;
+  }
+}
+@keyframes lower_sign {
+  from {
+    transform: translateY(-100%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ticket[open],
+  .cert_sign[open] {
+    animation: none;
+  }
+  body:has(.cert_sign[open], .ticket[open]) #cabin {
+    transition: none;
+  }
+}

@@ -1,4 +1,25 @@
 /* 기본 글꼴 */
+/* 각 글꼴의 저작권과 OFL 전문은 fonts 폴더에 보관 */
+@font-face {
+  font-family: "Source Serif 4";
+  src: url("../fonts/source_serif.woff2") format("woff2");
+  font-weight: 200 900;
+  /* 기존 영문 제목의 가로폭 유지 */
+  size-adjust: 94%;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Maru Buri";
+  src: url("../fonts/maru_buri.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("../fonts/cormorant_garamond.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
 @font-face {
   font-family: "Pretendard";
   src: url("../fonts/pretendard.woff2") format("woff2");
@@ -16,7 +37,6 @@ body {
   color: #fff0d3;
   font:
     15px "Pretendard",
-    Arial,
     sans-serif;
   /* 자기소개·프로젝트·아카이브에 각각 추가할 스크롤 거리 (1 = 화면 높이) */
   --station_hold: 0.6;

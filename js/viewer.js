@@ -1,7 +1,18 @@
-﻿import { profile, contact } from "../content.js";
+﻿import { profile, contact, cabinItems } from "../content.js";
 const dialog = document.querySelector("dialog");
+const ticket = document.querySelector(".ticket");
+const certSign = document.querySelector(".cert_sign");
 const body = dialog.querySelector("article");
 const media = body.querySelector(".detail_media");
+
+// 끈과 그림자 여백을 제외한 안내판 하단에 승차권을 맞춘다.
+const certBoard = certSign.querySelector(".cert_board");
+function alignTicket() {
+  if (!ticket.open) return;
+  const gap = window.innerHeight - certBoard.getBoundingClientRect().bottom;
+  ticket.style.setProperty("--ticket_bottom", Math.max(0, gap) + "px");
+}
+const signResize = new ResizeObserver(alignTicket);
 
 // 개수가 달라지는 미디어와 링크만 동적으로 추가
 function add(tag, value) {
@@ -20,6 +31,19 @@ function link(title, url) {
 
 // 공통 팝업에 선택한 항목을 표시
 export function show(item, group) {
+  document.documentElement.style.overflow = "hidden";
+  if (item === cabinItems[0]) {
+    ticket.querySelector(".ticket_text").textContent = item.text;
+    ticket.showModal();
+    alignTicket();
+    signResize.observe(certSign);
+    window.addEventListener("resize", alignTicket);
+    return;
+  }
+  if (item === cabinItems[1]) {
+    certSign.showModal();
+    return;
+  }
   media.replaceChildren();
   body.querySelector("small").textContent = group;
   body.querySelector("#detail").textContent = item.name;
@@ -70,14 +94,21 @@ export function show(item, group) {
     link("다운로드 ↓", profile.resume).download = "";
   }
   dialog.showModal();
-  document.documentElement.style.overflow = "hidden";
 }
-dialog.onclick = (e) => {
-  if (e.target === dialog) dialog.close();
-};
-dialog.onclose = () => {
-  media.replaceChildren();
-  document.documentElement.style.overflow = "";
-  document.querySelector(".selected")?.classList.remove("selected");
-  document.querySelector(".zoomed")?.classList.remove("zoomed");
-};
+
+// 두 팝업 모두 바깥 클릭, 닫기 버튼, Esc로 종료
+for (const popup of [dialog, ticket, certSign]) {
+  popup.onclick = (event) => {
+    if (event.target === popup) popup.close();
+  };
+  popup.onclose = () => {
+    if (popup === ticket) {
+      signResize.disconnect();
+      window.removeEventListener("resize", alignTicket);
+    }
+    media.replaceChildren();
+    document.documentElement.style.overflow = "";
+    document.querySelector(".selected")?.classList.remove("selected");
+    document.querySelector(".zoomed")?.classList.remove("zoomed");
+  };
+}

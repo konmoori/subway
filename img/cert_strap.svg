@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 84 166">
+  <defs>
+    <linearGradient id="leather">
+      <stop stop-color="#220e06"/>
+      <stop offset=".18" stop-color="#653416"/>
+      <stop offset=".5" stop-color="#975433"/>
+      <stop offset=".82" stop-color="#673319"/>
+      <stop offset="1" stop-color="#200e06"/>
+    </linearGradient>
+    <radialGradient id="brass" cx=".4" cy=".28" r=".72">
+      <stop stop-color="#fff4bb"/>
+      <stop offset=".3" stop-color="#d79340"/>
+      <stop offset=".7" stop-color="#784212"/>
+      <stop offset="1" stop-color="#321602"/>
+    </radialGradient>
+    <linearGradient id="metal" x2=".4" y2="1">
+      <stop stop-color="#643006"/>
+      <stop offset=".23" stop-color="#ffda7c"/>
+      <stop offset=".55" stop-color="#814813"/>
+      <stop offset=".8" stop-color="#da9335"/>
+      <stop offset="1" stop-color="#421c00"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="42" cy="86" rx="34" ry="31" fill="none" stroke="url(#metal)" stroke-width="12"/>
+  <ellipse cx="42" cy="86" rx="35" ry="32" fill="none" stroke="#ffe4a1" opacity=".65" stroke-width="2"/>
+  <path fill="url(#leather)" d="M28 0h28v62q0 7-14 7T28 62zM27 105q15-4 30 0v56q-15 5-30 0z"/>
+  <path d="M33 0v63M51 0v63M32 106v53M52 106v53" stroke="#301207" stroke-width="2" stroke-dasharray="4 3"/>
+  <g fill="url(#brass)" stroke="#2a1305">
+    <circle cx="42" cy="34" r="7"/>
+    <circle cx="42" cy="147" r="7"/>
+  </g>
+</svg>

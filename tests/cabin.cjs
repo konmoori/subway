@@ -36,7 +36,13 @@ const assert=require('node:assert/strict')
     }
     const check=async()=>{
      await page.locator('dialog[open]').waitFor({timeout:1500})
-     assert.equal(await page.locator('#detail').textContent(),label)
+     if (kind === 'girl') {
+       assert.equal(await page.locator('.ticket[open] h2').textContent(), '디자이너 지효경입니다.')
+     } else if (kind === 'ring') {
+       assert.equal(await page.locator('.cert_sign[open] h2').textContent(), label)
+     } else {
+       assert.equal(await page.locator('#detail').textContent(), label)
+     }
      assert.equal(await spot.evaluate(el=>getComputedStyle(el).backgroundImage),'none')
      await page.keyboard.press('Escape')
      await page.waitForTimeout(550)
