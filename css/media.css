@@ -95,17 +95,19 @@
   }
 }
 @media (min-aspect-ratio: 2/1) {
-  .stage {
-    width: 100vw;
-    height: 100vh;
-    margin: -50vh 0 0 -50vw;
-  }
   .title {
     font-size: 1vh;
     top: 13%;
   }
   h1 {
     font-size: 16vh;
+  }
+  /* 넓은 화면에서 16:9 비율 유지 시 위쪽이 잘리므로 손잡이 버튼과 이름표를 아래쪽에 배치 */
+  #cabin .ring::before {
+    align-self: end;
+  }
+  #cabin .ring span {
+    top: calc(100% + 8px);
   }
 }
 @media (max-height: 520px) {

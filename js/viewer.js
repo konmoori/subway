@@ -1,4 +1,4 @@
-﻿import { profile, contact, cabinItems } from "../content.js";
+import { profile, contact, cabinItems } from "../content.js";
 const dialog = document.querySelector("dialog");
 const ticket = document.querySelector(".ticket");
 const certSign = document.querySelector(".cert_sign");

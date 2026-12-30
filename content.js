@@ -1,4 +1,4 @@
-﻿// 공개가 승인된 자료만 추가. 링크는 [표시명, https 주소], 이미지는 [경로, 대체 텍스트].
+// 공개가 승인된 자료만 추가. 링크는 [표시명, https 주소], 이미지는 [경로, 대체 텍스트].
 export const profile={email:'',phone:'',resume:'',education:'국제컴퓨터아트학원 · 그래픽 및 편집 디자인',certificates:''}
 export const projects=[
  {name:'주합',type:'기획 · 디자인'},

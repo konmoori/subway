@@ -1,4 +1,4 @@
-﻿const {chromium}=require('playwright-core')
+const {chromium}=require('playwright-core')
 const assert=require('node:assert/strict')
 ;(async()=>{
  const browser=await chromium.launch({channel:'msedge',chromiumSandbox:true})
