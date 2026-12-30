@@ -702,11 +702,15 @@ video {
     0 22%
   );
 }
+/* 자기소개 객실의 다섯 모달 제목 */
+:is(.ticket, .cert_sign, .career_file, .album, .tools_frame) h2 {
+  font-family: "Maru Buri", serif;
+  font-weight: 600;
+}
 .ticket h2 {
   margin: 0 0 1.8cqw;
-  font:
-    600 4.6cqw/1.35 "Maru Buri",
-    serif;
+  font-size: 4.6cqw;
+  line-height: 1.35;
 }
 .ticket_text {
   margin: 0;
@@ -846,9 +850,8 @@ video {
 .cert_sign h2 {
   margin: 1cqw 0 1.9cqw;
   text-align: center;
-  font:
-    600 5.45cqw/1.25 "Maru Buri",
-    serif;
+  font-size: 5.45cqw;
+  line-height: 1.25;
   letter-spacing: 0.11em;
 }
 .cert_list {
@@ -977,9 +980,8 @@ body:has(.career_file[open]) #cabin .spot {
   color: #ffcf92;
 }
 .career_file h2 {
-  font:
-    600 50px/1.3 "Maru Buri",
-    serif;
+  font-size: 50px;
+  line-height: 1.3;
   margin: 4px 0 0;
 }
 .career_pages {
@@ -1240,9 +1242,8 @@ body:has(.album[open]) #cabin .spot {
 }
 .album_heading h2 {
   margin: 4px 0 0;
-  font:
-    600 50px/1.3 "Maru Buri",
-    serif;
+  font-size: 50px;
+  line-height: 1.3;
 }
 .album_sketch {
   position: absolute;
@@ -1375,7 +1376,6 @@ body:has(.album[open]) #cabin .spot {
     height: min(60dvh, 560px);
   }
   .album figure:nth-child(n) {
-
     transform: rotate(-1deg);
   }
   .album img {
@@ -1421,28 +1421,528 @@ body:has(.album[open]) #cabin .spot {
   height: 4px;
   position: relative;
   border-radius: 4px;
-  background: repeating-linear-gradient(to left, #f7d29499 0 1px, transparent 1px var(--step)), #fff3d432;
+  background:
+    repeating-linear-gradient(
+      to left,
+      #f7d29499 0 1px,
+      transparent 1px var(--step)
+    ),
+    #fff3d432;
 }
-.album_track::before, .album_track::after {
+.album_track::before,
+.album_track::after {
   content: "";
   position: absolute;
   background: #efbe72;
   border-radius: 8px;
 }
-.album_track::before {inset:0 auto 0 0;width:var(--progress)}
+.album_track::before {
+  inset: 0 auto 0 0;
+  width: var(--progress);
+}
 .album_track::after {
-  top:50%;left:var(--progress);transform:translate(-50%,-50%);
-  width:9px;height:9px;background:#ffdf9f;
-  box-shadow:0 0 0 3px #d7944938,0 0 9px #ffb453a6;
+  top: 50%;
+  left: var(--progress);
+  transform: translate(-50%, -50%);
+  width: 9px;
+  height: 9px;
+  background: #ffdf9f;
+  box-shadow:
+    0 0 0 3px #d7944938,
+    0 0 9px #ffb453a6;
 }
-@media(prefers-reduced-motion:no-preference){
-  .album_track::before {transition:width .22s ease-out}
-  .album_track::after {transition:left .22s ease-out}
+@media (prefers-reduced-motion: no-preference) {
+  .album_track::before {
+    transition: width 0.22s ease-out;
+  }
+  .album_track::after {
+    transition: left 0.22s ease-out;
+  }
 }
-@media(max-width:720px){
-  .album_controls {gap:10px}
-  .album_controls output {min-width:48px;font-size:14px}
-  .album_track {flex:1}
-  .album_hint {font-size:12px}
+@media (max-width: 720px) {
+  .album_controls {
+    gap: 10px;
+  }
+  .album_controls output {
+    min-width: 48px;
+    font-size: 14px;
+  }
+  .album_track {
+    flex: 1;
+  }
+  .album_hint {
+    font-size: 12px;
+  }
 }
-.album_spread::before, .album_spread::after { pointer-events: none; }
+.album_spread::before,
+.album_spread::after {
+  pointer-events: none;
+}
+
+/* 객실 액자 · 도구와 AI */
+.tools_frame {
+  width: min(1020px, 94vw);
+  max-height: 90dvh;
+  border: 1px solid #e2b375;
+  border-radius: 8px;
+  padding: 12px;
+  background: linear-gradient(
+    130deg,
+    #764423,
+    #d19a55 16%,
+    #45210f 38%,
+    #a66c30 60%,
+    #593214 80%,
+    #dda768
+  );
+  box-shadow:
+    inset 0 0 0 3px #472411,
+    inset 0 0 0 5px #c18d4e,
+    inset 0 0 0 8px #46200caa,
+    0 18px 58px #0e0602ae;
+  overscroll-behavior: contain;
+  line-height: 1.5;
+}
+.tools_frame::backdrop {
+  background: #090c0c9c;
+  backdrop-filter: blur(5px);
+}
+body:has(.tools_frame[open]) #cabin .spot {
+  visibility: hidden;
+}
+.tools_mat {
+  background: #fff1d6;
+  box-shadow: 0 0 0 2px #442411;
+}
+.tools_frame form {
+  top: 8px;
+  z-index: 2;
+  margin: 0;
+}
+.tools_frame form button {
+  position: absolute;
+  right: 10px;
+  top: 8px;
+  border: 1px solid #d3af73;
+  background: #203f38;
+  color: #fff4d7;
+  border-radius: 50%;
+  text-shadow: none;
+}
+.tools_frame form button:hover {
+  background: #793f21;
+}
+.tools_layout {
+  display: grid;
+  grid-template-columns: 29% 1fr;
+}
+.tools_poster {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  background:
+    linear-gradient(#112f2ce8, #0c2926ee),
+    url("../img/career_material.jpg") center top/800px 205%;
+  padding: 32px 14px;
+  box-shadow: inset 0 0 26px #0a171380;
+  text-align: center;
+  color: #f6d296;
+}
+.tools_poster span,
+.tools_poster div {
+  font:
+    600 12px "Source Serif 4",
+    serif;
+  letter-spacing: 0.18em;
+}
+.tools_poster h2 {
+  font-size: 45px;
+  line-height: 1.35;
+  color: #fff0ce;
+  margin: 10px 0 18px;
+}
+.tools_poster img {
+  width: min(94%, 225px);
+  margin: 0 0 20px;
+  max-height: 36dvh;
+  filter: drop-shadow(0 6px 6px #070f0b99);
+}
+.tools_poster div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.tools_poster div::before,
+.tools_poster div::after {
+  content: "";
+  width: 32px;
+  height: 1px;
+  background: #d3ac69;
+}
+.tools_sheet {
+  background:
+    linear-gradient(#fff5e1b5, #fff2d899),
+    url("../img/career_material.jpg") center bottom/100% 210%;
+  padding: 64px clamp(24px, 3vw, 40px) 32px;
+  color: #37291d;
+}
+.tools_title,
+.tools_list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.tools_title {
+  padding-bottom: 10px;
+  border-bottom: 3px double #b89968;
+  color: #744328;
+  font-size: 14px;
+}
+.tools_title h3 {
+  font:
+    600 23px "Maru Buri",
+    serif;
+  color: #193f36;
+  margin: 0;
+}
+.tools_sheet ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.tools_list li {
+  gap: 12px;
+  padding: 11px 0;
+  border-bottom: 1px solid #b5905b66;
+}
+.tools_list b {
+  width: 26%;
+  font-size: 16px;
+}
+.tools_list span {
+  flex: 1;
+  color: #574334;
+}
+.tools_sheet strong {
+  min-width: 40px;
+  text-align: center;
+  background: #934422;
+  color: #fff8e7;
+  border-radius: 4px;
+  font-size: 14px;
+  padding: 3px 4px;
+  font-weight: 500;
+}
+.tools_sheet .tools_list {
+  margin-bottom: 28px;
+}
+.tools_ai {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0 8px;
+}
+.tools_ai li {
+  display: grid;
+  grid-template-columns: 32px 1fr;
+  gap: 1px 8px;
+  align-items: center;
+  margin-top: 18px;
+  font-size: 14px;
+  line-height: 1.3;
+}
+.tools_ai svg {
+  grid-row: 1/3;
+  width: 28px;
+  height: 28px;
+  stroke: #245449;
+  stroke-width: 1.9;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  margin-bottom: 0;
+}
+.tools_ai li:nth-child(even) svg {
+  stroke: #95451e;
+}
+.tools_ai span {
+  font-size: 13px;
+  color: #69462d;
+}
+@media (max-width: 870px) {
+  .tools_layout {
+    display: block;
+  }
+  .tools_poster {
+    padding: 22px 48px 22px 24px;
+    align-items: flex-start;
+    position: relative;
+  }
+  .tools_poster h2 {
+    font-size: 26px;
+    margin: 5px 0 0;
+  }
+  .tools_poster span {
+    font-size: 10px;
+  }
+  .tools_poster div {
+    display: none;
+  }
+  .tools_poster img {
+    position: absolute;
+    right: 62px;
+    top: 10px;
+    height: 80px;
+    width: 55px;
+  }
+  .tools_sheet {
+    padding: 22px clamp(14px, 5vw, 32px);
+  }
+  .tools_list li {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 1px 6px;
+    padding: 9px 0;
+  }
+  .tools_list b {
+    width: auto;
+  }
+  .tools_list span {
+    grid-column: 1;
+    font-size: 14px;
+  }
+  .tools_list strong {
+    grid-column: 2;
+    grid-row: 1/3;
+  }
+  .tools_title h3 {
+    font-size: 20px;
+  }
+  .tools_sheet .tools_list {
+    margin-bottom: 20px;
+  }
+  .tools_ai {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0;
+  }
+  .tools_ai li {
+    margin-top: 15px;
+    grid-template-columns: 26px 1fr;
+    gap: 2px 4px;
+    font-size: 13px;
+  }
+  .tools_ai svg {
+    width: 23px;
+    height: 23px;
+  }
+}
+@media (max-width: 370px) {
+  .tools_ai li {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+  }
+  .tools_poster img {
+    display: none;
+  }
+}
+
+@media (min-width: 871px) {
+  .tools_ai {
+    grid-template-columns: repeat(8, 1fr);
+    row-gap: 4px;
+  }
+  .tools_ai li {
+    grid-column: span 2;
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    gap: 4px;
+  }
+  .tools_ai li:nth-child(5) {
+    grid-column: 2 / span 2;
+  }
+}
+@media (max-width: 870px) {
+  .tools_ai li:last-child {
+    grid-column: 1/-1;
+    justify-self: center;
+  }
+}
+
+/* 프로젝트역 전시 포스터 */
+.project_case {
+  width: min(872px, 94vw, max(620px, calc(157dvh - 250px)));
+  max-height: 92dvh;
+  padding: 7px;
+  color: #ffefd0;
+  background: linear-gradient(115deg, #253e37, #102522 70%);
+  border: 1px solid #c49354;
+  border-radius: 12px;
+  box-shadow:
+    0 22px 64px #060400a3,
+    inset 0 0 0 3px #0e201c;
+  overscroll-behavior: contain;
+}
+.project_case::backdrop {
+  background: #090a09aa;
+  backdrop-filter: blur(5px);
+}
+.project_inner {
+  border: 1px solid #c89c5d80;
+  border-radius: 7px;
+  padding: 14px clamp(28px, 3.5vw, 44px);
+}
+.project_case form {
+  z-index: 1;
+  top: 10px;
+  margin: 0;
+}
+.project_case form button {
+  position: absolute;
+  right: -6px;
+  top: 12px;
+  margin: 0;
+  background: #132b26;
+  border: 1px solid #ccaf76aa;
+  border-radius: 50%;
+  text-shadow: none;
+}
+.project_label {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 16px 46px 16px 0;
+}
+.project_label span {
+  font:
+    600 14px "Source Serif 4",
+    serif;
+  letter-spacing: 0.12em;
+  color: #efc789;
+  border-right: 1px solid #b79565;
+  padding-right: 18px;
+}
+.project_label h2 {
+  font:
+    600 28px/1.25 "Maru Buri",
+    serif;
+  margin: 0;
+}
+.project_label small {
+  color: #e2d5ba;
+  font:
+    400 15px Pretendard,
+    sans-serif;
+}
+.project_art {
+  position: relative;
+  aspect-ratio: 16/9;
+  background: #f9f7f7;
+  box-shadow: 0 0 0 1px #bf9d68;
+  overflow: hidden;
+}
+/* 포스터 하단에 바닥에서 올라오는 연한 어두운 음영 */
+.project_art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    #00000038,
+    #00000014 18%,
+    transparent 38%
+  );
+  pointer-events: none;
+}
+.project_art img[src$="ttubeok.svg"] {
+  transform: scale(0.6667);
+}
+.project_art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  object-fit: contain;
+}
+.project_links {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  padding: 20px 0;
+}
+.project_links :is(a, button) {
+  flex: 1;
+  max-width: 290px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 8px;
+  margin: 0;
+  text-align: center;
+  text-decoration: none;
+  text-shadow: none;
+  font:
+    600 16px/1.4 Pretendard,
+    sans-serif;
+  background: transparent;
+  border: 1px solid #dcb375;
+  color: #ffe5b4;
+  border-radius: 5px;
+}
+.project_links a:only-child,
+.project_links a:first-child {
+  background: #f1cc91;
+  color: #21332c;
+}
+.project_links a::after {
+  content: "↗";
+  font-size: 19px;
+}
+.project_links a:hover {
+  background: #ffebc6;
+  color: #1f302c;
+}
+.project_links button:disabled {
+  cursor: default;
+  color: #c6c6b8;
+  border-color: #abb3a555;
+  font-size: 14px;
+}
+@media (max-width: 560px) {
+  .project_inner {
+    padding: 10px 20px;
+  }
+  .project_label {
+    gap: 6px 12px;
+    flex-wrap: wrap;
+    padding: 14px 38px 14px 0;
+  }
+  .project_label span {
+    width: 100%;
+    border: 0;
+    font-size: 11px;
+  }
+  .project_label h2 {
+    font-size: 23px;
+  }
+  .project_label small {
+    font-size: 13px;
+  }
+  .project_case form button {
+    right: 0;
+  }
+  .project_links {
+    padding: 14px 0;
+    gap: 8px;
+    flex-direction: column;
+  }
+  .project_links :is(a, button) {
+    max-width: none;
+    font-size: 15px;
+    min-height: 44px;
+  }
+}

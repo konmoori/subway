@@ -2,6 +2,14 @@
 
 최근 기록을 위에 추가한다. 이 문서는 변경 요약이며 파일 백업이나 전체 대화 기록은 아니다. 초기 제작 자료는 docs/design.md와 docs/release.md에 있다.
 
+## 2026-12-31 | 프로젝트 포스터 하단 그라데이션 추가
+
+- 요청: `.project_art` 아래쪽에 바닥에서 위로 올라오는 연한 검은색 그라데이션 추가.
+- 변경: `css/main_style.css`에 `.project_art::after` 규칙 추가(`linear-gradient(to top, #00000038, #00000014 18%, transparent 38%)`, `pointer-events: none`).
+- 관련 파일: `css/main_style.css`, `docs/work_log.md`
+- 검증 범위: 로컬 Edge `1440×900`에서 `주합`, `MMCA`, `뚜벅` 3개 모달 캡처 확인.
+- 미확인 사항: 모바일·실제 기기 미확인. 되돌린 작업 없음. Git 작업과 배포 없음.
+
 ## 2026-12-30 | 경력과 교육 여행 기록표 모달 되돌림
 
 - 요청: 새로 구성한 `경력과 교육` 여행 기록표 모달을 원래대로 되돌림.
@@ -130,3 +138,10 @@
 - Edge 1440/390/320px 이미지 디코딩, 넘김, 마지막 장 키보드 복귀, 닫기와 재열기 확인. 실기기 스와이프 미확인. 배포 및 되돌림 없음.
 - 성장 이야기 버튼을 세로 스크롤로 교체(index.html, css/main_style.css, js/album.js). Edge 1440/390/320px 휠, 키보드, 마지막 장 배경 고정, 재열기 및 390px 터치 모의 검사. 실기기 미확인.
 - 성장 이야기 사진 제자리 교체 및 하단 진행바 적용(index.html, css/main_style.css, js/album.js). Edge 1440/390/320px 휠과 키보드, 진행률, 배경 고정, 재열기 검증. 모바일 터치 모의 확인, 실기기 미확인.
+- 객실 액자 도구와 AI 모달 구현. index.html, css/main_style.css, content.js, js/viewer.js에 웹 코딩 VS Code와 AI 7종 반영. Edge 1440/390/320px 아이콘, 가로 폭, 재열기 및 닫기 확인. 실기기 미확인.
+- css/main_style.css 객실 모달 5개 제목 마루 부리 600 공통화. Edge 1440/390/320px 각 제목 계산 스타일과 웹폰트 로딩 확인. 실기기 미확인.
+
+## 프로젝트역 공통 모달
+- index.html, js/viewer.js, content.js, css/main_style.css와 img/juhap.webp, mmca.webp, ttubeok.svg 적용. 두 Figma 기획서 표지와 뚜벅 원본 로고 사용. 뚜벅 화면 모음 시안 제외. MMCA 배포 전 버튼 비활성.
+- Edge 1440/390/320px 모달 3개 이미지, 새 탭 href, 닫기 동작 확인. Figma 공개 미리보기와 주합 HTTP 200 확인, 실제 방문자 권한·실기기 미확인. 배포 없음.
+- 프로젝트 모달 3종 안쪽 여백 확대, 뚜벅 로고 가로·세로 2/3로 축소(css/main_style.css). Edge 1440/390/320px 크기, 링크, 닫기 확인. 실기기 미확인.

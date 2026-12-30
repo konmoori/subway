@@ -1,9 +1,27 @@
 // 공개가 승인된 자료만 추가. 링크는 [표시명, https 주소], 이미지는 [경로, 대체 텍스트].
 export const profile={email:'',phone:'',resume:'',education:'국제컴퓨터아트학원 · 그래픽 및 편집 디자인',certificates:''}
 export const projects=[
- {name:'주합',type:'기획 · 디자인'},
- {name:'MMCA',type:'웹 리뉴얼'},
- {name:'뚜벅',type:'서비스 디자인'}
+ {
+   name:'주합',type:'기획 · 디자인',
+   images:[['img/juhap.webp','주합 주종 페어링 인공지능 챗봇 기획서 표지']],
+   links:[
+     ['프로토타입 보기','https://juhap-nmuh.vercel.app/'],
+     ['기획서 보기','https://www.figma.com/deck/9uxt97CJKWjV2fNEXS4oaQ']
+   ]
+ },
+ {
+   name:'MMCA',type:'웹 리뉴얼',
+   images:[['img/mmca.webp','MMCA 디지털 경험 리뉴얼 기획서 표지']],
+   links:[
+     ['프로토타입 보기',''], // 배포 후 주소 입력
+     ['기획서 보기','https://www.figma.com/deck/ZpcV6KILknzOZNoh1LiuoD']
+   ]
+ },
+ {
+   name:'뚜벅',type:'서비스 디자인',
+   images:[['img/ttubeok.svg','뚜벅 빨간 캐릭터']],
+   links:[['프로토타입 보기','https://www.figma.com/proto/SqXtfXtHVAFheILAU4UvDc/-%ED%9A%A8%EA%B2%BD%ED%8C%80-%EB%9A%9C%EB%B2%85-%EA%B6%8C%ED%95%9C-%EB%88%84%EA%B5%AC%EB%82%98?node-id=5-1030&p=f&viewport=551%2C429%2C0.09&t=wWMl9EqV25omBOzD-1&scaling=min-zoom&content-scaling=fixed&starting-point-node-id=5%3A1030&show-proto-sidebar=1&page-id=5%3A228']]
+ }
 ]
 export const archive=[
  {name:'실무 디자인',type:'제이에이치컴퍼니',text:'SNS 광고와 해외 환자 대상 홍보물부터 웹 배너, 상세페이지, 스마트스토어 콘텐츠까지 제작했습니다. 인쇄물로는 전단지, 현수막, POP를 작업했습니다.',images:[]},
@@ -16,7 +34,24 @@ export const cabinItems=[
    text: '사람들이 무엇을 먼저 보고, 어떤 순서로 읽는지 고민합니다.\n종이에서 화면까지, 매체에 어울리는 디자인을 만듭니다.'
  },
  {name:'자격증 및 면허'},
- {name:'도구와 AI',type:'Suno · Google Vids',text:'수박수영장 놀이프로그램을 위한 영상을 만들 때 Suno와 Google Vids를 활용했습니다.'},
+ {name:'도구와 AI',
+   skills:[
+     ['그래픽 디자인','Illustrator · Photoshop','상'],
+     ['UI 디자인','Figma','중상'],
+     ['영상 편집','Premiere Pro · After Effects','중'],
+     ['웹 코딩','VS Code · HTML · CSS · JavaScript','중'],
+   ],
+   aiLevel:'중상',
+   aiTools:[
+     ['pen','Claude','문서 정리·코딩'],
+     ['chat','ChatGPT','기획·웹 구현'],
+     ['search','Perplexity','자료 조사'],
+     ['image','Midjourney','이미지 생성'],
+     ['layout','Google Stitch','UI 시안'],
+     ['film','Google Vids','영상 편집'],
+     ['sound','Suno','음악 생성']
+   ]
+ },
  {name:'경력과 교육', records:[
    [
      ['2026.05 – 2026.09','광진구육아종합지원센터','게시판·SNS 홍보, 프로그램 기획과 진행, 안전 및 교재·교구 관리'],

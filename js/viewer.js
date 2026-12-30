@@ -1,8 +1,61 @@
-import { profile, contact, cabinItems } from "../content.js";
+import { profile, contact, cabinItems, projects } from "../content.js";
 const dialog = document.querySelector("dialog");
+const projectCase = document.querySelector(".project_case");
+function openProject(item, index) {
+  projectCase.querySelector(".project_label span").textContent =
+    "PROJECT  /  " + String(index + 1).padStart(2, "0");
+  projectCase.querySelector("#projectTitle").textContent = item.name;
+  projectCase.querySelector(".project_label small").textContent = item.type;
+  const cover = projectCase.querySelector("img");
+  [cover.src, cover.alt] = item.images[0];
+  const actions = projectCase.querySelector(".project_links");
+  actions.replaceChildren();
+  for (const [label, url] of item.links) {
+    if (!url) {
+      const pending = document.createElement("button");
+      pending.disabled = true;
+      pending.textContent = "프로토타입 · 배포 준비 중";
+      actions.append(pending);
+      continue;
+    }
+    const action = document.createElement("a");
+    action.href = url;
+    action.target = "_blank";
+    action.rel = "noopener noreferrer";
+    action.textContent = label;
+    action.setAttribute("aria-label", label + " (새 탭)");
+    actions.append(action);
+  }
+  projectCase.showModal();
+  projectCase.scrollTop = 0;
+}
 const ticket = document.querySelector(".ticket");
 const certSign = document.querySelector(".cert_sign");
 import { album, openAlbum } from "./album.js";
+const toolsFrame = document.querySelector(".tools_frame");
+const toolsItem = cabinItems[2];
+function toolRow(list, values, icon) {
+  const row = document.createElement("li");
+  if (icon) {
+    const ns = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(ns, "svg");
+    const use = document.createElementNS(ns, "use");
+    use.setAttribute("href", "#tool" + icon[0].toUpperCase() + icon.slice(1));
+    svg.setAttribute("aria-hidden", "true");
+    svg.append(use);
+    row.append(svg);
+  }
+  values.forEach((value, i) => {
+    const el = document.createElement(["b", "span", "strong"][i]);
+    el.textContent = value;
+    row.append(el);
+  });
+  toolsFrame.querySelector(list).append(row);
+}
+toolsItem.skills.forEach(values => toolRow(".tools_list", values));
+toolsFrame.querySelector(".tools_title strong").textContent = toolsItem.aiLevel;
+toolsItem.aiTools.forEach(([icon, ...values]) => toolRow(".tools_ai", values, icon));
+
 const careerFile = document.querySelector(".career_file");
 careerFile.querySelectorAll("ol").forEach((list, index) => {
   for (const record of cabinItems[3].records[index]) {
@@ -45,12 +98,19 @@ function link(title, url) {
 // 공통 팝업에 선택한 항목을 표시
 export function show(item, group) {
   document.documentElement.style.overflow = "hidden";
+  const projectIndex = projects.indexOf(item);
+  if (projectIndex !== -1) return openProject(item, projectIndex);
   if (item === cabinItems[0]) {
     ticket.querySelector(".ticket_text").textContent = item.text;
     ticket.showModal();
     alignTicket();
     signResize.observe(certSign);
     window.addEventListener("resize", alignTicket);
+    return;
+  }
+  if (item === toolsItem) {
+    toolsFrame.showModal();
+    toolsFrame.scrollTop = 0;
     return;
   }
   if (item === cabinItems[4]) {
@@ -119,7 +179,7 @@ export function show(item, group) {
 }
 
 // 모든 팝업은 바깥 클릭, 닫기 버튼, Esc로 종료
-for (const popup of [dialog, ticket, certSign, careerFile, album]) {
+for (const popup of [dialog, ticket, certSign, careerFile, album, toolsFrame, projectCase]) {
   popup.onclick = (event) => {
     if (event.target === popup) popup.close();
   };
