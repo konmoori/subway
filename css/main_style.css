@@ -77,7 +77,10 @@ h1 {
   letter-spacing: 0.28em;
 }
 .name span {
-  font: normal 1.05cqw "Source Serif 4", "Pretendard", serif;
+  font:
+    normal 1.05cqw "Source Serif 4",
+    "Pretendard",
+    serif;
   letter-spacing: 0.34em;
   border-left: 1px solid #e0b67a;
   padding-left: 1.4em;
@@ -150,7 +153,10 @@ header button {
   display: flex;
   align-items: center;
   gap: 12px;
-  font: 21px "Source Serif 4", "Pretendard", serif;
+  font:
+    21px "Source Serif 4",
+    "Pretendard",
+    serif;
   letter-spacing: 0.04em;
 }
 #skip {
@@ -394,7 +400,9 @@ nav [aria-current]:before {
 .spot:before {
   content: "+";
   color: #fff4d6;
-  font: 21px/28px "Pretendard", sans-serif;
+  font:
+    21px/28px "Pretendard",
+    sans-serif;
   width: 28px;
   height: 28px;
   background: #34200ecd;
@@ -414,7 +422,12 @@ nav [aria-current]:before {
   border-radius: 4px;
 }
 :where(.stage:not(#cabin))
-  .spot:where(:not(.drawer, .mail)):is(:hover, :focus-visible, :active, .selected),
+  .spot:where(:not(.drawer, .mail)):is(
+    :hover,
+    :focus-visible,
+    :active,
+    .selected
+  ),
 .spot.poster {
   background-image: inherit;
   filter: brightness(1.25);
@@ -494,7 +507,10 @@ aside button {
   font-size: 15px;
 }
 aside h2 {
-  font: 26px "Source Serif 4", "Pretendard", serif;
+  font:
+    26px "Source Serif 4",
+    "Pretendard",
+    serif;
   margin: 0;
 }
 aside p {
@@ -565,7 +581,10 @@ dialog h2 {
 }
 dialog small {
   color: #835127;
-  font: 17px "Source Serif 4", "Pretendard", serif;
+  font:
+    17px "Source Serif 4",
+    "Pretendard",
+    serif;
 }
 dialog img,
 video {
@@ -594,7 +613,16 @@ video {
     radial-gradient(circle at 74.5% 0, transparent 2.2%, black 2.35%),
     radial-gradient(circle at 74.5% 100%, transparent 2.2%, black 2.35%);
   mask-composite: intersect;
-  clip-path: polygon(2% 0, 98% 0, 100% 4%, 100% 96%, 98% 100%, 2% 100%, 0 96%, 0 4%);
+  clip-path: polygon(
+    2% 0,
+    98% 0,
+    100% 4%,
+    100% 96%,
+    98% 100%,
+    2% 100%,
+    0 96%,
+    0 4%
+  );
 }
 .ticket[open] {
   display: grid;
@@ -621,7 +649,9 @@ video {
   background: transparent;
   color: inherit;
   text-shadow: none;
-  font: 300 max(26px, 4cqw)/1 "Pretendard", sans-serif;
+  font:
+    300 max(26px, 4cqw)/1 "Pretendard",
+    sans-serif;
 }
 .ticket button:is(:hover, :focus-visible) {
   color: #9a3715;
@@ -634,7 +664,9 @@ video {
 }
 .ticket_line,
 .ticket_stub {
-  font: 700 2cqw/1.2 "Cormorant Garamond", serif;
+  font:
+    700 2cqw/1.2 "Cormorant Garamond",
+    serif;
   letter-spacing: 0.22em;
 }
 .ticket_line {
@@ -656,17 +688,32 @@ video {
   padding: 0 2.3cqw;
   background: #973713;
   color: #fff4db;
-  font: 600 2.1cqw/1.85 "Pretendard", sans-serif;
-  clip-path: polygon(5% 0, 95% 0, 100% 22%, 100% 78%, 95% 100%, 5% 100%, 0 78%, 0 22%);
+  font:
+    600 2.1cqw/1.85 "Pretendard",
+    sans-serif;
+  clip-path: polygon(
+    5% 0,
+    95% 0,
+    100% 22%,
+    100% 78%,
+    95% 100%,
+    5% 100%,
+    0 78%,
+    0 22%
+  );
 }
 .ticket h2 {
   margin: 0 0 1.8cqw;
-  font: 600 4.6cqw/1.35 "Maru Buri", serif;
+  font:
+    600 4.6cqw/1.35 "Maru Buri",
+    serif;
 }
 .ticket_text {
   margin: 0;
   white-space: pre-line;
-  font: 400 2.32cqw/1.58 "Pretendard", sans-serif;
+  font:
+    400 2.32cqw/1.58 "Pretendard",
+    sans-serif;
 }
 .ticket_stub {
   display: grid;
@@ -695,7 +742,9 @@ video {
   padding-top: 4.4cqw;
   background: url(../img/ticket_barcode.png) center top / contain no-repeat;
   text-align: center;
-  font: 600 2cqw/1.2 "Pretendard", sans-serif;
+  font:
+    600 2cqw/1.2 "Pretendard",
+    sans-serif;
 }
 
 /* 손잡이 안내판. 폭 920px에서 상하 72/80px, 좌우 64px */
@@ -721,7 +770,14 @@ video {
 }
 .cert_board {
   --gold: #ffcf61;
-  --rivet: radial-gradient(circle, #fff1a3 0.14cqw, #da942f 0.4cqw, #704016 0.74cqw, #211201 0.86cqw, transparent 1cqw);
+  --rivet: radial-gradient(
+    circle,
+    #fff1a3 0.14cqw,
+    #da942f 0.4cqw,
+    #704016 0.74cqw,
+    #211201 0.86cqw,
+    transparent 1cqw
+  );
   position: relative;
   margin: max(13cqw, 46dvh - 31.5cqw) 0 4cqw;
   padding: 7.83cqw 6.96cqw 8.7cqw;
@@ -751,7 +807,8 @@ video {
   height: 100dvh;
   background:
     url(../img/cert_strap.svg) center bottom / 100% auto no-repeat,
-    linear-gradient(90deg, #220e06, #975433, #220e06) center top / 33% calc(100% - 17.6cqw) no-repeat;
+    linear-gradient(90deg, #220e06, #975433, #220e06) center top / 33%
+      calc(100% - 17.6cqw) no-repeat;
   filter: drop-shadow(0 0.4cqw 0.4cqw #000);
   pointer-events: none;
 }
@@ -769,7 +826,9 @@ video {
   border: 0;
   background: transparent;
   color: var(--gold);
-  font: 300 max(26px, 3.6cqw)/1 "Pretendard", sans-serif;
+  font:
+    300 max(26px, 3.6cqw)/1 "Pretendard",
+    sans-serif;
   outline-offset: -5px;
 }
 .cert_sign button:hover {
@@ -779,13 +838,17 @@ video {
   margin: 0;
   text-align: center;
   color: var(--gold);
-  font: 400 2.35cqw/1.4 "Source Serif 4", serif;
+  font:
+    400 2.35cqw/1.4 "Source Serif 4",
+    serif;
   letter-spacing: 0.3em;
 }
 .cert_sign h2 {
   margin: 1cqw 0 1.9cqw;
   text-align: center;
-  font: 600 5.45cqw/1.25 "Maru Buri", serif;
+  font:
+    600 5.45cqw/1.25 "Maru Buri",
+    serif;
   letter-spacing: 0.11em;
 }
 .cert_list {
@@ -833,10 +896,553 @@ video {
 }
 .cert_list time {
   color: var(--gold);
-  font: 400 2.65cqw/1.3 "Source Serif 4", "Maru Buri", serif;
+  font:
+    400 2.65cqw/1.3 "Source Serif 4",
+    "Maru Buri",
+    serif;
   letter-spacing: 0.055em;
   text-align: right;
 }
 .cert_list time span {
   font-size: 0.85em;
 }
+
+/* 가방에서 꺼낸 가죽 서류철 */
+.career_file {
+  width: min(1010px, 93vw);
+  max-height: 88dvh;
+  border: 1px solid #bb8452;
+  border-radius: 15px;
+  background: #5e2b14;
+  --material: url("../img/career_material.jpg");
+  box-shadow: 0 22px 65px #08030085;
+  color: #30241e;
+  line-height: 1.5;
+  overscroll-behavior: contain;
+}
+.career_file::backdrop {
+  background: #100c0994;
+  backdrop-filter: blur(4px);
+}
+body:has(.career_file[open]) #cabin .spot {
+  visibility: hidden;
+}
+.career_cover {
+  margin: 6px;
+  border: 1px dashed #ce996a;
+  border-radius: 10px;
+  padding: 0 clamp(28px, 3vw, 44px) clamp(34px, 3.6vw, 50px);
+  background:
+    linear-gradient(
+      95deg,
+      #2108002b,
+      transparent 15%,
+      #2308035c 49%,
+      #1f09046b 50%,
+      transparent 78%,
+      #250c0440
+    ),
+    linear-gradient(#35130742, #30100619),
+    var(--material) center top/max(100%, 1100px) 208% no-repeat #703818;
+  box-shadow:
+    inset 0 2px 3px #ffcf894d,
+    inset 0 -6px 16px #270b0085,
+    0 0 4px #220801;
+  text-shadow: 0 1px 3px #290c03;
+}
+.career_file form {
+  top: 12px;
+  margin: 10px 0 0 -40px;
+  z-index: 1;
+}
+.career_file form button {
+  border: 1px solid #e5c49180;
+  color: #ffedcb;
+  background: #472316;
+  border-radius: 50%;
+}
+.career_heading {
+  text-align: center;
+  color: #ffedcb;
+  padding: 24px 0 26px;
+}
+.career_heading span,
+.career_file h3 span {
+  font:
+    600 12px "Source Serif 4",
+    serif;
+  letter-spacing: 0.17em;
+}
+.career_heading span {
+  color: #ffcf92;
+}
+.career_file h2 {
+  font:
+    600 50px/1.3 "Maru Buri",
+    serif;
+  margin: 4px 0 0;
+}
+.career_pages {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  text-shadow: none;
+  box-shadow:
+    0 1px #ac895c,
+    0 3px #efd7ac,
+    0 4px #ac895c,
+    0 6px #e1c699,
+    0 10px 14px #220800aa,
+    0 0 6px #23090288;
+}
+.career_pages section {
+  padding: 26px clamp(24px, 3vw, 44px) 28px;
+  --fold: to left;
+  background:
+    linear-gradient(
+      var(--fold),
+      #68370f45,
+      #885a271c 3%,
+      #fffdf432 10%,
+      transparent 24%
+    ),
+    linear-gradient(#fff8e755, #fff4da40),
+    var(--material) center bottom/max(100%, 560px) 208% no-repeat #fff3d9;
+  box-shadow: inset 0 0 18px #95633325;
+}
+.career_pages section + section {
+  --fold: to right;
+  border-left: 1px solid #a58a5c;
+}
+.career_pages h3 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  padding-bottom: 12px;
+  border-bottom: 3px double #baa477;
+  color: #24433a;
+  font:
+    600 23px "Maru Buri",
+    serif;
+}
+.career_pages h3 span {
+  color: #815132;
+}
+.career_pages ol {
+  padding: 0 0 0 6px;
+  margin: 18px 0 0;
+  list-style: none;
+}
+.career_pages li {
+  position: relative;
+  padding: 0 0 18px 20px;
+  border-left: 1px solid #b58b50;
+}
+.career_pages li:last-child {
+  border-color: transparent;
+  padding-bottom: 0;
+}
+.career_pages li::before {
+  content: "";
+  position: absolute;
+  left: -6px;
+  top: 5px;
+  width: 9px;
+  height: 9px;
+  border: 1px solid #99532f;
+  background: #fff3d9;
+  border-radius: 50%;
+}
+.career_pages li:first-child::before {
+  background: #99532f;
+}
+.career_pages li span {
+  font-size: 14px;
+  font-weight: 600;
+  color: #944529;
+  font-variant-numeric: tabular-nums;
+}
+.career_pages strong {
+  display: block;
+  font-size: 19px;
+  line-height: 1.35;
+  margin: 3px 0;
+}
+.career_pages p {
+  font:
+    400 15px/1.5 Pretendard,
+    sans-serif;
+  color: #554738;
+  margin: 0;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+@media (max-width: 760px) {
+  .career_pages {
+    grid-template-columns: 1fr;
+  }
+  .career_pages section,
+  .career_pages section + section {
+    padding: 20px clamp(14px, 4vw, 20px);
+    --fold: to bottom;
+    border: 0;
+  }
+  .career_pages section + section {
+    border-top: 1px dashed #b58b50;
+  }
+  .career_cover {
+    padding: 0 clamp(14px, 4vw, 24px) 24px;
+  }
+  .career_file h2 {
+    font-size: 24px;
+  }
+  .career_heading span {
+    font-size: 10px;
+  }
+  .career_pages strong {
+    font-size: 17px;
+  }
+  .career_file form {
+    margin-right: -9px;
+  }
+  .career_heading {
+    padding: 20px 0;
+  }
+}
+
+/* 성장 이야기 · 스프링 사진 일기장 */
+.album {
+  width: min(1050px, 94vw);
+  max-height: 94dvh;
+  border: 1px solid #b0905d;
+  border-radius: 14px;
+  background: #203f39;
+  box-shadow: 0 18px 65px #080500aa;
+  overscroll-behavior: contain;
+  line-height: 1.5;
+}
+.album::backdrop {
+  background: #0c0906a6;
+  backdrop-filter: blur(5px);
+}
+body:has(.album[open]) #cabin .spot {
+  visibility: hidden;
+}
+.album_cover {
+  margin: 6px;
+  padding: 16px 18px 0;
+  border: 1px dashed #c7ae787d;
+  border-radius: 10px;
+  background:
+    linear-gradient(#123a33ec, #132e2aef),
+    url("../img/career_material.jpg") center top/1100px 210%;
+}
+.album form {
+  margin: 0;
+  top: 18px;
+  z-index: 4;
+}
+.album button {
+  border: 1px solid #c19b62;
+  border-radius: 50%;
+  color: #ffedc7;
+  background: #233f38;
+  text-shadow: none;
+  width: 40px;
+  height: 40px;
+  line-height: 1;
+}
+.album button:hover:enabled {
+  background: #75432a;
+}
+.album form button {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+}
+.album_spread {
+  position: relative;
+  background:
+    linear-gradient(
+      90deg,
+      transparent 45%,
+      #53290c2b 49.8%,
+      #50300a80 50%,
+      #58391429 50.2%,
+      transparent 55%
+    ),
+    linear-gradient(#fff5df80, #fff5df66),
+    url("../img/career_material.jpg") center bottom/100% 210%;
+  box-shadow:
+    0 2px #b39365,
+    0 5px #f1deba,
+    0 7px #98764e,
+    0 12px 15px #080b0799;
+  border-radius: 4px;
+  padding: 24px 0 8px;
+}
+.album_spread::after {
+  content: "";
+  position: absolute;
+  inset: 16px calc(50% - 17px);
+  pointer-events: none;
+  background:
+    linear-gradient(
+        #603716,
+        #f8ce83 32%,
+        #98703b 58%,
+        #3d2516 78%,
+        #55351833 100%
+      )
+      center 11px/30px 7px no-repeat,
+    radial-gradient(
+      circle at 5px 14px,
+      #302616 4px,
+      #be935d 5px,
+      transparent 6px
+    ),
+    radial-gradient(
+      circle at 29px 14px,
+      #302616 4px,
+      #be935d 5px,
+      transparent 6px
+    );
+  background-size:
+    30px 7px,
+    34px 34px,
+    34px 34px;
+  background-repeat: no-repeat, repeat-y, repeat-y;
+}
+.album_spread::before {
+  content: "";
+  position: absolute;
+  inset: 27px calc(50% - 15px) 16px;
+  z-index: 2;
+  background: repeating-linear-gradient(
+    #754e25 0,
+    #ffe1a5 2px,
+    #976834 4px,
+    #442614 6px,
+    #43281344 7px,
+    transparent 9px 34px
+  );
+}
+.album_heading {
+  padding: 0 0 0 5%;
+  color: #23483c;
+}
+.album_heading span {
+  font:
+    700 12px "Source Serif 4",
+    serif;
+  letter-spacing: 0.16em;
+  color: #915030;
+}
+.album_heading h2 {
+  margin: 4px 0 0;
+  font:
+    600 50px/1.3 "Maru Buri",
+    serif;
+}
+.album_sketch {
+  position: absolute;
+  right: 11%;
+  top: 34px;
+  color: #9f4926;
+  transform: rotate(-7deg);
+}
+.album_photos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: 100%;
+  height: min(54dvh, 510px);
+  touch-action: pan-x pinch-zoom;
+  align-items: center;
+}
+
+.album_photos:focus-visible {
+  outline-offset: -3px;
+}
+.album_hint {
+  font-size: 14px;
+  color: #f4d7a3;
+}
+.album figure {
+  position: relative;
+  min-width: 0;
+  margin: 10px 10% 0;
+  padding: 12px 12px 18px;
+  transform: rotate(-2deg);
+  background: #fffdf4;
+  box-shadow:
+    0 2px 3px #52341940,
+    2px 7px 13px #47290a33;
+}
+.album figure:nth-child(2) {
+  transform: rotate(2deg);
+}
+.album figure::before {
+  content: "";
+  position: absolute;
+  width: 32%;
+  height: 28px;
+  top: -13px;
+  left: 34%;
+  transform: rotate(4deg);
+  background:
+    repeating-linear-gradient(90deg, #ffffff25 0 2px, transparent 2px 8px),
+    #cf9a45b5;
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    98% 25%,
+    100% 55%,
+    98% 75%,
+    100% 100%,
+    0 100%,
+    2% 70%,
+    0 45%,
+    2% 20%
+  );
+}
+.album figure:nth-child(2)::before {
+  background-color: #638976ba;
+  transform: rotate(-6deg);
+}
+.album img {
+  display: block;
+  width: 100%;
+  height: max(80px, min(calc(54dvh - 147px), 31vw, 356px));
+  object-fit: contain;
+  background: transparent;
+  margin-top: 10px;
+}
+.album figcaption {
+  color: #432e25;
+  text-align: center;
+  font:
+    600 clamp(15px, 1.22vw, 19px)/1.65 "Maru Buri",
+    serif;
+  margin: 16px 0 0;
+  overflow-wrap: anywhere;
+  border-bottom: 1px solid #ad8a593f;
+}
+.album_controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  padding: 20px 0 12px;
+  color: #fff0cf;
+}
+.album_controls output {
+  min-width: 68px;
+  text-align: center;
+  font:
+    600 16px "Source Serif 4",
+    serif;
+  letter-spacing: 0.1em;
+}
+@media (max-width: 720px) {
+  .album_cover {
+    padding: 10px 9px 0;
+  }
+  .album_spread {
+    padding: 19px 0 8px 12px;
+    background:
+      linear-gradient(#fff5df80, #fff5df66),
+      url("../img/career_material.jpg") center bottom/600px 210%;
+  }
+  .album_spread::before {
+    left: -8px;
+    width: 26px;
+  }
+  .album_spread::after {
+    left: -12px;
+    width: 34px;
+  }
+  .album_heading h2 {
+    font-size: 24px;
+  }
+  .album_heading span {
+    font-size: 10px;
+  }
+  .album_sketch {
+    display: none;
+  }
+  .album_photos {
+    grid-template-columns: 100%;
+    height: min(60dvh, 560px);
+  }
+  .album figure:nth-child(n) {
+
+    transform: rotate(-1deg);
+  }
+  .album img {
+    margin-top: 6px;
+  }
+  .album figure {
+    margin: 8px 7% 0;
+    padding: 8px 8px 14px;
+    transform: rotate(-1deg);
+  }
+  .album img {
+    height: max(96px, min(calc(60dvh - 132px), 428px));
+  }
+  .album figcaption {
+    margin-top: 10px;
+  }
+}
+@media (max-height: 570px) and (min-width: 721px) {
+  .album_spread {
+    padding: 10px 0 18px;
+  }
+  .album figure {
+    margin-top: 6px;
+    padding: 7px;
+  }
+  .album img {
+    height: max(60px, calc(54dvh - 108px));
+  }
+  .album_heading h2 {
+    font-size: 21px;
+  }
+  .album figcaption {
+    margin-top: 5px;
+  }
+  .album_controls {
+    padding: 12px 0 6px;
+  }
+}
+
+/* 사진 일기장 진행 노선 */
+.album_track {
+  width: min(36vw, 390px);
+  height: 4px;
+  position: relative;
+  border-radius: 4px;
+  background: repeating-linear-gradient(to left, #f7d29499 0 1px, transparent 1px var(--step)), #fff3d432;
+}
+.album_track::before, .album_track::after {
+  content: "";
+  position: absolute;
+  background: #efbe72;
+  border-radius: 8px;
+}
+.album_track::before {inset:0 auto 0 0;width:var(--progress)}
+.album_track::after {
+  top:50%;left:var(--progress);transform:translate(-50%,-50%);
+  width:9px;height:9px;background:#ffdf9f;
+  box-shadow:0 0 0 3px #d7944938,0 0 9px #ffb453a6;
+}
+@media(prefers-reduced-motion:no-preference){
+  .album_track::before {transition:width .22s ease-out}
+  .album_track::after {transition:left .22s ease-out}
+}
+@media(max-width:720px){
+  .album_controls {gap:10px}
+  .album_controls output {min-width:48px;font-size:14px}
+  .album_track {flex:1}
+  .album_hint {font-size:12px}
+}
+.album_spread::before, .album_spread::after { pointer-events: none; }

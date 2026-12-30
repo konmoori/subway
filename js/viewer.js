@@ -2,6 +2,19 @@ import { profile, contact, cabinItems } from "../content.js";
 const dialog = document.querySelector("dialog");
 const ticket = document.querySelector(".ticket");
 const certSign = document.querySelector(".cert_sign");
+import { album, openAlbum } from "./album.js";
+const careerFile = document.querySelector(".career_file");
+careerFile.querySelectorAll("ol").forEach((list, index) => {
+  for (const record of cabinItems[3].records[index]) {
+    const row = document.createElement("li");
+    ["span", "strong", "p"].forEach((tag, i) => {
+      const field = document.createElement(tag);
+      field.textContent = record[i];
+      row.append(field);
+    });
+    list.append(row);
+  }
+});
 const body = dialog.querySelector("article");
 const media = body.querySelector(".detail_media");
 
@@ -38,6 +51,15 @@ export function show(item, group) {
     alignTicket();
     signResize.observe(certSign);
     window.addEventListener("resize", alignTicket);
+    return;
+  }
+  if (item === cabinItems[4]) {
+    openAlbum(item.photos);
+    return;
+  }
+  if (item === cabinItems[3]) {
+    careerFile.showModal();
+    careerFile.scrollTop = 0;
     return;
   }
   if (item === cabinItems[1]) {
@@ -96,8 +118,8 @@ export function show(item, group) {
   dialog.showModal();
 }
 
-// 두 팝업 모두 바깥 클릭, 닫기 버튼, Esc로 종료
-for (const popup of [dialog, ticket, certSign]) {
+// 모든 팝업은 바깥 클릭, 닫기 버튼, Esc로 종료
+for (const popup of [dialog, ticket, certSign, careerFile, album]) {
   popup.onclick = (event) => {
     if (event.target === popup) popup.close();
   };
