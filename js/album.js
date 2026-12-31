@@ -21,8 +21,9 @@ function render() {
   counter.value = page + " / " + total;
   track.style.setProperty("--progress", (100 * page / total) + "%");
   track.style.setProperty("--step", (100 / total) + "%");
-  pages.setAttribute("aria-label", sideways.matches ? "사진 일기장, 옆으로 스크롤하여 보기" : "사진 일기장, 세로로 스크롤하여 보기");
-  hint.textContent = sideways.matches ? (page === total ? "→ 옆으로 스크롤" : "← 옆으로 스크롤") : page === total ? "↑ 위로 스크롤" : "↓ 아래로 스크롤";
+  const direction = sideways.matches ? "↔ 좌우로 스크롤" : "↕ 위아래 스크롤";
+  pages.setAttribute("aria-label", "사진 일기장, " + direction.slice(2));
+  hint.textContent = direction;
 }
 
 function move(step) {

@@ -66,3 +66,23 @@ a:hover {
   outline: 3px solid #ffbc53;
   outline-offset: 4px;
 }
+
+/* 터치 모드는 문서 대신 장면 진행률만 변경한다. */
+html.touch_journey,
+.touch_journey body {
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+.touch_journey body {
+  position: fixed;
+  inset: 0;
+  touch-action: pinch-zoom;
+}
+.touch_journey dialog {
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+.touch_journey dialog::-webkit-scrollbar {
+  display: none;
+}

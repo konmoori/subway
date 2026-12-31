@@ -36,7 +36,7 @@
 }
 @media (max-aspect-ratio: 1199/1000) {
   .ticket {
-    width: min(94vw, 78dvh);
+    width: min(94vw, calc(78 * var(--panel-unit, 1dvh)));
   }
   .ticket_text {
     font-size: max(14px, 2.32cqw);
@@ -72,10 +72,10 @@
 /* 작은 화면은 날짜를 별도 줄에 표시 */
 @media (max-width: 720px) and (orientation: portrait) {
   .cert_sign {
-    width: min(92vw, 71dvh);
+    width: min(92vw, calc(71 * var(--panel-unit, 1dvh)));
   }
   .cert_board {
-    margin-top: max(15cqw, 50dvh - 57cqw);
+    margin-top: max(15cqw, calc(50 * var(--panel-unit, 1dvh)) - 57cqw);
     padding-block: 12cqw 9cqw;
   }
   .cert_line {
@@ -108,7 +108,7 @@
 }
 @media (orientation: landscape) and (max-height: 600px) {
   .cert_sign {
-    width: min(94vw, 116dvh);
+    width: min(94vw, calc(116 * var(--panel-unit, 1dvh)));
   }
   .cert_board {
     margin-top: 14cqw;

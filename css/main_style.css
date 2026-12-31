@@ -534,7 +534,7 @@ dialog a {
 /* 상세 팝업과 배경 */
 dialog {
   width: min(620px, 92vw);
-  max-height: 82dvh;
+  max-height: calc(82 * var(--panel-unit, 1dvh));
   padding: 0;
   border: 1px solid #b68d5a;
   border-radius: 8px;
@@ -599,7 +599,7 @@ video {
 .ticket {
   width: 55vw;
   max-width: none;
-  max-height: 94dvh;
+  max-height: calc(94 * var(--panel-unit, 1dvh));
   inset: 0;
   margin: auto auto 26vh;
   border: 0;
@@ -753,9 +753,9 @@ video {
 
 /* 손잡이 안내판. 폭 920px에서 상하 72/80px, 좌우 64px */
 .cert_sign {
-  width: min(92vw, 100dvh, 980px);
+  width: min(92vw, calc(100 * var(--panel-unit, 1dvh)), 980px);
   max-width: none;
-  max-height: 100dvh;
+  max-height: calc(100 * var(--panel-unit, 1dvh));
   margin: 0 auto auto;
   border: 0;
   border-radius: 0;
@@ -783,7 +783,7 @@ video {
     transparent 1cqw
   );
   position: relative;
-  margin: max(13cqw, 46dvh - 31.5cqw) 0 4cqw;
+  margin: max(13cqw, calc(46 * var(--panel-unit, 1dvh)) - 31.5cqw) 0 4cqw;
   padding: 7.83cqw 6.96cqw 8.7cqw;
   border-radius: 5cqw;
   background:
@@ -808,7 +808,7 @@ video {
   bottom: calc(100% - 3.4cqw);
   left: 22%;
   width: 9cqw;
-  height: 100dvh;
+  height: calc(100 * var(--panel-unit, 1dvh));
   background:
     url(../img/cert_strap.svg) center bottom / 100% auto no-repeat,
     linear-gradient(90deg, #220e06, #975433, #220e06) center top / 33%
@@ -913,7 +913,7 @@ video {
 /* 가방에서 꺼낸 가죽 서류철 */
 .career_file {
   width: min(1010px, 93vw);
-  max-height: 88dvh;
+  max-height: calc(88 * var(--panel-unit, 1dvh));
   border: 1px solid #bb8452;
   border-radius: 15px;
   background: #5e2b14;
@@ -1115,7 +1115,7 @@ body:has(.career_file[open]) #cabin .spot {
 /* 성장 이야기 · 스프링 사진 일기장 */
 .album {
   width: min(1050px, 94vw);
-  max-height: 94dvh;
+  max-height: calc(94 * var(--panel-unit, 1dvh));
   border: 1px solid #b0905d;
   border-radius: 14px;
   background: #203f39;
@@ -1256,7 +1256,7 @@ body:has(.album[open]) #cabin .spot {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   grid-auto-rows: 100%;
-  height: min(54dvh, 510px);
+  height: min(calc(54 * var(--panel-unit, 1dvh)), 510px);
   touch-action: pan-x pinch-zoom;
   align-items: center;
 }
@@ -1313,7 +1313,7 @@ body:has(.album[open]) #cabin .spot {
 .album img {
   display: block;
   width: 100%;
-  height: max(80px, min(calc(54dvh - 147px), 31vw, 356px));
+  height: max(80px, min(calc(calc(54 * var(--panel-unit, 1dvh)) - 147px), 31vw, 356px));
   object-fit: contain;
   background: transparent;
   margin-top: 10px;
@@ -1373,7 +1373,7 @@ body:has(.album[open]) #cabin .spot {
   }
   .album_photos {
     grid-template-columns: 100%;
-    height: min(60dvh, 560px);
+    height: min(calc(60 * var(--panel-unit, 1dvh)), 560px);
   }
   .album figure:nth-child(n) {
     transform: rotate(-1deg);
@@ -1387,7 +1387,7 @@ body:has(.album[open]) #cabin .spot {
     transform: rotate(-1deg);
   }
   .album img {
-    height: max(96px, min(calc(60dvh - 132px), 428px));
+    height: max(96px, min(calc(calc(60 * var(--panel-unit, 1dvh)) - 132px), 428px));
   }
   .album figcaption {
     margin-top: 10px;
@@ -1402,7 +1402,7 @@ body:has(.album[open]) #cabin .spot {
     padding: 7px;
   }
   .album img {
-    height: max(60px, calc(54dvh - 108px));
+    height: max(60px, calc(calc(54 * var(--panel-unit, 1dvh)) - 108px));
   }
   .album_heading h2 {
     font-size: 21px;
@@ -1482,7 +1482,7 @@ body:has(.album[open]) #cabin .spot {
 /* 객실 액자 · 도구와 AI */
 .tools_frame {
   width: min(1020px, 94vw);
-  max-height: 90dvh;
+  max-height: calc(90 * var(--panel-unit, 1dvh));
   border: 1px solid #e2b375;
   border-radius: 8px;
   padding: 12px;
@@ -1565,7 +1565,7 @@ body:has(.tools_frame[open]) #cabin .spot {
 .tools_poster img {
   width: min(94%, 225px);
   margin: 0 0 20px;
-  max-height: 36dvh;
+  max-height: calc(36 * var(--panel-unit, 1dvh));
   filter: drop-shadow(0 6px 6px #070f0b99);
 }
 .tools_poster div {
@@ -1772,8 +1772,8 @@ body:has(.tools_frame[open]) #cabin .spot {
 
 /* 프로젝트역 전시 포스터 */
 :is(.project_case, .rail_case) {
-  width: min(872px, 94vw, max(620px, calc(157dvh - 250px)));
-  max-height: 92dvh;
+  width: min(872px, 94vw, max(620px, calc(calc(157 * var(--panel-unit, 1dvh)) - 250px)));
+  max-height: calc(92 * var(--panel-unit, 1dvh));
   padding: 7px;
   color: #ffefd0;
   background: linear-gradient(115deg, #253e37, #102522 70%);

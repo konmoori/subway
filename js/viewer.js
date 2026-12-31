@@ -77,6 +77,29 @@ function alignTicket() {
 }
 const signResize = new ResizeObserver(alignTicket);
 
+// 모달 내부에서 더 이동할 수 없을 때 바깥 페이지로 스크롤이 이어지지 않게 한다.
+let fingerY, fingerX;
+document.addEventListener("touchstart", event => {
+  fingerX = event.touches[0]?.clientX;
+  fingerY = event.touches[0]?.clientY;
+}, { passive: true });
+document.addEventListener("touchmove", event => {
+  if (!event.cancelable || event.touches.length !== 1 || window.visualViewport?.scale > 1) return;
+  const popup = event.target.closest("dialog[open]");
+  if (!popup || event.target.closest("video")) return;
+  const current = event.touches[0].clientY;
+  const delta = fingerY - current;
+  const horizontal = Math.abs(event.touches[0].clientX - fingerX) > Math.abs(delta);
+  fingerX = event.touches[0].clientX;
+  fingerY = current;
+  if (horizontal) return;
+  for (let el = event.target; el && popup.contains(el); el = el.parentElement) {
+    if (el.scrollHeight <= el.clientHeight || !/auto|scroll/.test(getComputedStyle(el).overflowY)) continue;
+    if (delta < 0 ? el.scrollTop > 0 : el.scrollTop + el.clientHeight < el.scrollHeight - 1) return;
+  }
+  event.preventDefault();
+}, { passive: false });
+
 // 역별 상세 팝업
 export function show(item) {
   document.documentElement.style.overflow = "hidden";

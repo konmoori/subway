@@ -7,6 +7,28 @@ const hold = Number(
 );
 const total = 8 + stations.length * hold;
 
+// 주소창이 접혀도 역 사이의 거리와 열린 모달의 기준 높이를 유지한다.
+const touchMode = matchMedia("(pointer: coarse)").matches;
+let layoutWidth = 0;
+let layoutHeight = 0;
+let targetTime = 0;
+function sizeJourney() {
+  if (layoutWidth === innerWidth && Math.abs(layoutHeight - innerHeight) < layoutHeight * 0.32) return;
+  layoutWidth = innerWidth;
+  layoutHeight = innerHeight;
+  const ruler = document.createElement("div");
+  ruler.style.cssText = "position:fixed;height:100svh;visibility:hidden;pointer-events:none";
+  document.body.append(ruler);
+  layoutHeight = ruler.offsetHeight || innerHeight;
+  ruler.remove();
+  document.documentElement.style.setProperty("--panel-unit", layoutHeight / 100 + "px");
+}
+if (touchMode) {
+  document.documentElement.classList.add("touch_journey");
+  sizeJourney();
+  addEventListener("resize", sizeJourney);
+}
+
 // 정차 구간에서만 모션 진행을 멈춰 문과 계단의 이동 속도를 유지한다.
 function motionTime(distance) {
   for (const station of stations) {
@@ -33,6 +55,10 @@ function go(i) {
   // 진행 중인 자동 정차와 문 전환 보간을 끝내고 선택한 역으로 바로 이동한다.
   clearTimeout(settleTimer);
   swipe = null;
+  if (touchMode) {
+    setTouchTime(scrollDistance(stops[i]), 0);
+    return;
+  }
   scrollTo({ top: scrollPosition(stops[i]), behavior: "instant" });
   ScrollTrigger.update();
   driver.scrollTrigger.getTween()?.progress(1);
@@ -81,9 +107,38 @@ const driver = gsap.to(state, {
   t: total,
   ease: "none",
   onUpdate: () => render(motionTime(state.t)),
-  scrollTrigger: { start: 0, end: "max", scrub: reduced.matches ? true : 0.35 },
+  paused: touchMode,
+  scrollTrigger: touchMode ? undefined : { start: 0, end: "max", scrub: reduced.matches ? true : 0.35 },
 });
 render(motionTime(state.t));
+
+// 터치 입력을 시간으로 직접 환산해 주소창이나 문서의 스크롤 범위에 의존하지 않는다.
+function setTouchTime(value, duration = 0.18) {
+  targetTime = gsap.utils.clamp(0, total, value);
+  gsap.killTweensOf(driver);
+  if (!duration || reduced.matches) {
+    driver.progress(targetTime / total);
+    return;
+  }
+  gsap.to(driver, { progress: targetTime / total, duration, ease: "power2.out" });
+}
+if (touchMode) {
+  // 태블릿에 연결한 트랙패드와 키보드도 지원한다.
+  addEventListener("wheel", event => {
+    if (event.ctrlKey || document.querySelector("dialog[open]")) return;
+    setTouchTime(targetTime + event.deltaY * (event.deltaMode ? 32 : 1) / layoutHeight);
+    settle();
+  }, { passive: true });
+  addEventListener("keydown", event => {
+    if (event.defaultPrevented || document.querySelector("dialog[open]")) return;
+    const step = { ArrowDown: .16, ArrowUp: -.16, PageDown: .8, PageUp: -.8 }[event.key];
+    if (step) {
+      event.preventDefault();
+      setTouchTime(targetTime + step);
+      settle();
+    }
+  });
+}
 // 문이 화면을 가린 채 멈추면 가까운 쪽으로 이동한다.
 let settleTimer;
 let swipe = null;
@@ -104,7 +159,7 @@ addEventListener(
       return;
     clearTimeout(settleTimer);
     const { clientX, clientY } = event.touches[0];
-    swipe = { x: clientX, y: clientY, top: scrollY, active: false };
+    swipe = { x: clientX, y: clientY, top: touchMode ? targetTime : scrollY, active: false };
   },
   { passive: true },
 );
@@ -121,6 +176,10 @@ addEventListener(
     event.preventDefault();
     swipe.active = true;
     const gain = mobileViewport.matches ? mobileTouchGain : touchGain;
+    if (touchMode) {
+      setTouchTime(swipe.top + dy * gain / layoutHeight);
+      return;
+    }
     scrollTo({ top: swipe.top + dy * gain, behavior: "instant" });
   },
   { passive: false },
@@ -133,18 +192,20 @@ function endSwipe() {
 addEventListener("touchend", endSwipe);
 addEventListener("touchcancel", endSwipe);
 
-addEventListener("scroll", settle);
+if (!touchMode) addEventListener("scroll", settle);
 function settle() {
   clearTimeout(settleTimer);
   if (swipe || reduced.matches) return;
   settleTimer = setTimeout(() => {
     const t = motionTime(
-      (total * scrollY) / (document.documentElement.scrollHeight - innerHeight),
+      touchMode ? targetTime : (total * scrollY) / (document.documentElement.scrollHeight - innerHeight),
     );
     const mid = [3.75, 5.25, 6.75].find((n) => Math.abs(t - n) < 0.54);
     if (mid && !document.querySelector("dialog[open]")) {
+      const station = mid + (t >= mid ? 0.57 : -0.57);
+      if (touchMode) return setTouchTime(scrollDistance(station), 0.34);
       scrollTo({
-        top: scrollPosition(mid + (t >= mid ? 0.57 : -0.57)),
+        top: scrollPosition(station),
         behavior: "smooth",
       });
     }

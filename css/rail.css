@@ -1,6 +1,6 @@
 /* 프로젝트 모달을 공유하는 기록실 프레임 */
 .rail_case {
-  width: min(94vw,850px,max(600px,106dvh));
+  width: min(94vw,850px,max(600px,calc(106 * var(--panel-unit, 1dvh))));
   line-height: 1.5;
   scrollbar-width: thin;
   scrollbar-color: #b6955a #102522;
@@ -55,7 +55,7 @@
 .rail_inner {
   border: 1px solid #c69c59;
   border-radius: 7px;
-  padding: clamp(16px,2.5vh,28px) clamp(14px,3vw,38px);
+  padding: clamp(16px,calc(2.5 * var(--panel-unit, 1vh)),28px) clamp(14px,3vw,38px);
   text-align: center;
   background: radial-gradient(ellipse at top,#27453d66,transparent 70%),repeating-linear-gradient(115deg,#0001 0 1px,transparent 1px 4px),#102522;
 }
@@ -65,7 +65,7 @@
   justify-content: center;
   gap: 14px;
   margin: 0 30px 16px;
-  font: 600 clamp(21px,3.5vh,31px)/1.4 "Maru Buri",serif;
+  font: 600 clamp(21px,calc(3.5 * var(--panel-unit, 1vh)),31px)/1.4 "Maru Buri",serif;
 }
 .rail_inner h2::before,.rail_inner h2::after {
   content: "";
@@ -85,7 +85,7 @@
   margin: 12px auto 0;
   max-width: 62ch;
   color: #efdcb9;
-  font: 400 clamp(14px,1.75vh,16px)/1.55 Pretendard,sans-serif;
+  font: 400 clamp(14px,calc(1.75 * var(--panel-unit, 1vh)),16px)/1.55 Pretendard,sans-serif;
   text-wrap: balance;
 }
 .folio_nav,.folio_tabs,.film_list {
@@ -118,7 +118,7 @@
 .proofs {
   display: grid;
   grid-template-columns: repeat(3,1fr);
-  grid-template-rows: repeat(2,min(24dvh,213px));
+  grid-template-rows: repeat(2,min(calc(24 * var(--panel-unit, 1dvh)),213px));
   gap: 7px;
   margin-top: 16px;
   background: #d8bf96;
@@ -147,7 +147,7 @@
 .folio_book {
   position: relative;
   display: block;
-  width: min(100%,80dvh);
+  width: min(100%,calc(80 * var(--panel-unit, 1dvh)));
   aspect-ratio: 1492/1054;
   margin-inline: auto!important;
   padding: 0;
@@ -169,7 +169,7 @@
 }
 .inspect {
   width: 96vw;
-  max-height: 96dvh;
+  max-height: calc(96 * var(--panel-unit, 1dvh));
 }
 .inspect .rail_inner {
   padding: 14px;
@@ -181,7 +181,7 @@
 .full_art {
   display: block;
   width: 100%;
-  height: calc(94dvh - 150px);
+  height: calc(calc(94 * var(--panel-unit, 1dvh)) - 150px);
   overflow: auto;
   padding: 0;
   border: 0;
@@ -203,7 +203,7 @@
 }
 /* 상영관 */
 .cinema {
-  width: min(94vw,840px,max(540px,98dvh));
+  width: min(94vw,840px,max(540px,calc(98 * var(--panel-unit, 1dvh))));
 }
 .cinema video {
   aspect-ratio: 16/9;
@@ -238,7 +238,7 @@
 }
 /* 초대장과 봉투는 다른 레이어 */
 .invite {
-  width: min(94vw,690px,max(440px,86dvh));
+  width: min(94vw,690px,max(440px,calc(86 * var(--panel-unit, 1dvh))));
 }
 .invite .rail_inner {
   padding: 32px 10px 6px;
@@ -319,7 +319,7 @@
   }
   .proofs {
     grid-template-columns: repeat(2,1fr);
-    grid-template-rows: repeat(3,min(16dvh,38vw));
+    grid-template-rows: repeat(3,min(calc(16 * var(--panel-unit, 1dvh)),38vw));
     gap: 4px;
     padding: 5px;
   }
