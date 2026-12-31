@@ -180,6 +180,7 @@ nav {
 }
 /* 탑승 안내와 각 역에서 같은 아래 화살표를 쓴다. */
 .station_scroll {
+  translate: 0 -3px;
   display: flex;
   gap: 10px;
   align-items: center;
