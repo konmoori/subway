@@ -119,6 +119,50 @@ function preview(items, index) {
   inspect.showModal();
 }
 
+// 목록용 사본만 미리 해독하고, 확대할 때는 원본을 사용한다.
+const readyImages = new Map();
+function prepare(item, priority = "low") {
+  const cached = readyImages.get(item);
+  if (cached) {
+    if (priority === "high") cached.image.fetchPriority = priority;
+    return cached.ready;
+  }
+  const image = new Image();
+  image.alt = item.title;
+  image.decoding = "async";
+  image.fetchPriority = priority;
+  image.src = "img/preview/" + item.src.split("/").pop().replace(/\.[^.]+$/, ".webp");
+  const ready = image.decode().catch(async () => {
+    image.src = item.src;
+    await image.decode();
+  }).then(() => image).catch(() => {
+    readyImages.delete(item);
+    return image;
+  });
+  readyImages.set(item, { image, ready });
+  return ready;
+}
+
+// 이전 장을 유지한 채 새 장이 모두 준비되면 한 번에 교체한다.
+// 연속 스크롤 중 늦게 도착한 응답이 최신 페이지를 덮지 않도록 한다.
+function renderPages(panel, itemsPerPage, paint) {
+  let revision = 0;
+  return async (items, index) => {
+    const token = ++revision;
+    const count = Math.ceil(items.length / itemsPerPage);
+    function group(offset) {
+      const start = ((index + offset + count) % count) * itemsPerPage;
+      return items.slice(start, start + itemsPerPage);
+    }
+    const visible = group(0).map(item => prepare(item, "high"));
+    const images = await Promise.all(visible);
+    if (token !== revision || !panel.open) return;
+    paint(images, items, index * itemsPerPage);
+    for (const item of [...group(1), ...group(-1)]) prepare(item);
+  };
+}
+
+
 // 실무 기록. 필터를 바꾸면 첫 장부터 다시 보여준다.
 const { digital, print } = archive[0];
 const sets = [[...digital, ...print], digital, print];
@@ -126,20 +170,17 @@ const tabs = [...document.querySelectorAll(".folio_tabs button")];
 let filtered;
 const size = 6;
 const grid = find("proofs");
-const page = navigation(practice, index => {
-  grid.replaceChildren();
-  const start = index * size;
-  filtered.slice(start, start + size).forEach((item, offset) => {
+const drawGrid = renderPages(practice, size, (pictures, items, start) => {
+  const buttons = pictures.map((picture, offset) => {
     const button = document.createElement("button");
     button.type = "button";
-    const img = new Image();
-    img.src = item.src;
-    img.alt = item.title;
-    button.append(img);
-    button.onclick = () => preview(filtered, start + offset);
-    grid.append(button);
+    button.append(picture);
+    button.onclick = () => preview(items, start + offset);
+    return button;
   });
+  grid.replaceChildren(...buttons);
 });
+const page = navigation(practice, index => drawGrid(filtered, index));
 function filter(index) {
   filtered = sets[index];
   tabs.forEach((tab, i) => tab.setAttribute("aria-pressed", String(i === index)));
@@ -153,16 +194,25 @@ tabs.forEach((tab, i) => {
 // 가죽 앨범 안쪽 종이에 한 작품씩 올린다.
 const book = find("folio_book");
 const images = archive[1].images;
-const turn = navigation(study, index => {
-  const art = new Image();
-  art.alt = images[index].title;
-  art.src = images[index].src;
+const drawBook = renderPages(study, 1, ([art], items, index) => {
   book.replaceChildren(art);
-  book.onclick = () => preview(images, index);
+  book.onclick = () => preview(items, index);
 });
+const turn = navigation(study, index => drawBook(images, index));
+
+// 기록실이 실제로 보인 뒤 첫 화면 분량만 요청한다.
+const archiveEntry = new IntersectionObserver(entries => {
+  if (!entries.some(entry => entry.isIntersecting)) return;
+  archiveEntry.disconnect();
+  for (const item of [...digital.slice(0, size), images[0]]) prepare(item);
+});
+archiveEntry.observe(document.querySelector("#archive"));
 
 // 영상 전환 시에는 항상 음소거로 시작한다.
 const player = cinema.querySelector("video");
+// 영상에서만 브라우저의 저장 메뉴를 제한한다.
+player.addEventListener("contextmenu", event => event.preventDefault());
+player.addEventListener("dragstart", event => event.preventDefault());
 const films = find("film_list");
 // 웹용 MP4는 전체 다운로드를 기다리지 않고 브라우저가 직접 재생한다.
 const loading = cinema.querySelector(".film_loading");

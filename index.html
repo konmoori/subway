@@ -233,7 +233,15 @@
       <div class="rail_inner">
         <h2 id="cinemaTitle">영상 콘텐츠</h2>
         <div class="film_screen">
-          <video controls muted autoplay playsinline preload="metadata"></video>
+          <video
+            controls
+            controlslist="nodownload"
+            draggable="false"
+            muted
+            autoplay
+            playsinline
+            preload="metadata"
+          ></video>
           <div class="film_loading" role="status" hidden>로딩중</div>
         </div>
         <output hidden></output>

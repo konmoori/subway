@@ -206,6 +206,9 @@
   width: min(94vw,840px,max(540px,calc(98 * var(--panel-unit, 1dvh))));
 }
 .cinema video {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
   aspect-ratio: 16/9;
   object-fit: contain;
   background: black;
@@ -322,6 +325,10 @@
     grid-template-rows: repeat(3,min(calc(16 * var(--panel-unit, 1dvh)),38vw));
     gap: 4px;
     padding: 5px;
+  }
+  /* 소리 안내가 두 줄이 되어도 썸네일 위쪽 기준을 맞춘다. */
+  .film_list {
+    align-items: flex-start;
   }
   .film_list button {
     font-size: 13px;
