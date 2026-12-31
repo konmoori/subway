@@ -86,7 +86,7 @@ let swipe = null;
 // 손가락 이동에만 비례해 전진하고, 손을 떼면 관성으로 역을 건너뛰지 않는다.
 // 태블릿은 기존 0.65를 유지하고, 모바일 화면만 살짝 빠르게 조정한다.
 const touchGain = 0.65;
-const mobileTouchGain = 1.15;
+const mobileTouchGain = 1.2;
 const mobileViewport = matchMedia("(max-width: 700px), (max-height: 500px)");
 addEventListener(
   "touchstart",
