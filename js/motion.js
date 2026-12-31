@@ -76,7 +76,10 @@ render(motionTime(state.t));
 let settleTimer;
 let swipe = null;
 // 손가락 이동에만 비례해 전진하고, 손을 떼면 관성으로 역을 건너뛰지 않는다.
+// 태블릿은 기존 0.65를 유지하고, 모바일 화면만 살짝 빠르게 조정한다.
 const touchGain = 0.65;
+const mobileTouchGain = 0.85;
+const mobileViewport = matchMedia("(max-width: 700px), (max-height: 500px)");
 addEventListener("touchstart", (event) => {
   swipe = null;
   if (event.touches.length !== 1 || document.querySelector("dialog[open]") ||
@@ -95,7 +98,8 @@ addEventListener("touchmove", (event) => {
   }
   event.preventDefault();
   swipe.active = true;
-  scrollTo({top:swipe.top + dy * touchGain, behavior:"instant"});
+  const gain = mobileViewport.matches ? mobileTouchGain : touchGain;
+  scrollTo({top:swipe.top + dy * gain, behavior:"instant"});
 }, {passive:false});
 function endSwipe() {
   const moved = swipe?.active;
