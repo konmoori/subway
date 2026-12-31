@@ -10,6 +10,7 @@ const pad = n => String(n).padStart(2, "0");
 
 // 목록·작품집·확대 보기에서 같은 이동 규칙을 사용한다.
 function navigation(panel, draw) {
+  const fixedGrid = panel === practice && document.documentElement.classList.contains("touch_journey");
   const track = panel.querySelector(".album_track");
   const slider = track.querySelector("input");
   slider.oninput = () => move(slider.valueAsNumber - 1);
@@ -33,6 +34,7 @@ function navigation(panel, draw) {
   let last = 0;
   let turned = false;
   function canPage(direction) {
+    if (fixedGrid) return true;
     if (panel.classList.contains("actual")) return false;
     return direction > 0
       ? panel.scrollTop + panel.clientHeight >= panel.scrollHeight - 2
@@ -69,7 +71,7 @@ function navigation(panel, draw) {
   };
   // 작은 가로 화면에서는 안내 문구까지 읽은 뒤 다음 장으로 넘긴다.
   panel.ontouchmove = event => {
-    if (!origin || event.touches.length !== 1) return;
+    if (fixedGrid || !origin || event.touches.length !== 1) return;
     panel.scrollTop = startTop + origin.clientY - event.touches[0].clientY;
   };
   panel.ontouchcancel = () => { origin = null; };

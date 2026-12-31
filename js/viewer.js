@@ -120,6 +120,7 @@ export function show(item) {
   if (item === toolsItem) {
     toolsFrame.showModal();
     toolsFrame.scrollTop = 0;
+    toolsFrame.querySelector(".tools_sheet").scrollTop = 0;
     return;
   }
   if (item === cabinItems[4]) {
