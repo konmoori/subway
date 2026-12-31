@@ -76,7 +76,7 @@ render(motionTime(state.t));
 let settleTimer;
 let swipe = null;
 // 손가락 이동에만 비례해 전진하고, 손을 떼면 관성으로 역을 건너뛰지 않는다.
-const touchGain = 0.6;
+const touchGain = 0.65;
 addEventListener("touchstart", (event) => {
   swipe = null;
   if (event.touches.length !== 1 || document.querySelector("dialog[open]") ||
