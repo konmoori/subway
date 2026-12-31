@@ -2,7 +2,9 @@ import { travel } from "./scenes.js";
 gsap.registerPlugin(ScrollTrigger);
 const stops = [0, 3, 4.5, 6, 8];
 const stations = stops.slice(1, 4);
-const hold = Number(getComputedStyle(document.body).getPropertyValue("--station_hold"));
+const hold = Number(
+  getComputedStyle(document.body).getPropertyValue("--station_hold"),
+);
 const total = 8 + stations.length * hold;
 
 // 정차 구간에서만 모션 진행을 멈춰 문과 계단의 이동 속도를 유지한다.
@@ -19,7 +21,11 @@ function scrollDistance(time) {
 }
 
 function scrollPosition(time) {
-  return (document.documentElement.scrollHeight - innerHeight) * scrollDistance(time) / total;
+  return (
+    ((document.documentElement.scrollHeight - innerHeight) *
+      scrollDistance(time)) /
+    total
+  );
 }
 
 const nav = document.querySelector("nav");
@@ -61,7 +67,9 @@ function render(t) {
   board.style.display = t > 0.18 ? "none" : "grid";
   skip.hidden = t >= 2.65;
   Array.from(nav.children).forEach((b, i) =>
-    i === index ? b.setAttribute("aria-current", "step") : b.removeAttribute("aria-current"),
+    i === index
+      ? b.setAttribute("aria-current", "step")
+      : b.removeAttribute("aria-current"),
   );
 }
 const state = { t: 0 };
@@ -78,29 +86,41 @@ let swipe = null;
 // 손가락 이동에만 비례해 전진하고, 손을 떼면 관성으로 역을 건너뛰지 않는다.
 // 태블릿은 기존 0.65를 유지하고, 모바일 화면만 살짝 빠르게 조정한다.
 const touchGain = 0.65;
-const mobileTouchGain = 0.85;
+const mobileTouchGain = 0.98;
 const mobileViewport = matchMedia("(max-width: 700px), (max-height: 500px)");
-addEventListener("touchstart", (event) => {
-  swipe = null;
-  if (event.touches.length !== 1 || document.querySelector("dialog[open]") ||
-      window.visualViewport?.scale > 1) return;
-  clearTimeout(settleTimer);
-  const {clientX, clientY} = event.touches[0];
-  swipe = {x:clientX, y:clientY, top:scrollY, active:false};
-}, {passive:true});
-addEventListener("touchmove", (event) => {
-  if (!swipe || event.touches.length !== 1 || !event.cancelable) return;
-  const {clientX, clientY} = event.touches[0];
-  const dy = swipe.y - clientY;
-  if (!swipe.active && Math.abs(clientX - swipe.x) > Math.abs(dy)) {
+addEventListener(
+  "touchstart",
+  (event) => {
     swipe = null;
-    return;
-  }
-  event.preventDefault();
-  swipe.active = true;
-  const gain = mobileViewport.matches ? mobileTouchGain : touchGain;
-  scrollTo({top:swipe.top + dy * gain, behavior:"instant"});
-}, {passive:false});
+    if (
+      event.touches.length !== 1 ||
+      document.querySelector("dialog[open]") ||
+      window.visualViewport?.scale > 1
+    )
+      return;
+    clearTimeout(settleTimer);
+    const { clientX, clientY } = event.touches[0];
+    swipe = { x: clientX, y: clientY, top: scrollY, active: false };
+  },
+  { passive: true },
+);
+addEventListener(
+  "touchmove",
+  (event) => {
+    if (!swipe || event.touches.length !== 1 || !event.cancelable) return;
+    const { clientX, clientY } = event.touches[0];
+    const dy = swipe.y - clientY;
+    if (!swipe.active && Math.abs(clientX - swipe.x) > Math.abs(dy)) {
+      swipe = null;
+      return;
+    }
+    event.preventDefault();
+    swipe.active = true;
+    const gain = mobileViewport.matches ? mobileTouchGain : touchGain;
+    scrollTo({ top: swipe.top + dy * gain, behavior: "instant" });
+  },
+  { passive: false },
+);
 function endSwipe() {
   const moved = swipe?.active;
   swipe = null;
@@ -114,7 +134,9 @@ function settle() {
   clearTimeout(settleTimer);
   if (swipe || reduced.matches) return;
   settleTimer = setTimeout(() => {
-    const t = motionTime(total * scrollY / (document.documentElement.scrollHeight - innerHeight));
+    const t = motionTime(
+      (total * scrollY) / (document.documentElement.scrollHeight - innerHeight),
+    );
     const mid = [3.75, 5.25, 6.75].find((n) => Math.abs(t - n) < 0.54);
     if (mid && !document.querySelector("dialog[open]")) {
       scrollTo({
