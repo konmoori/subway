@@ -61,7 +61,7 @@ function go(i) {
   }
   scrollTo({ top: scrollPosition(stops[i]), behavior: "instant" });
   ScrollTrigger.update();
-  driver.scrollTrigger.getTween()?.progress(1);
+  driver.scrollTrigger.getTween()?.progress?.(1);
   driver.progress(scrollDistance(stops[i]) / total);
   render(stops[i]);
 }

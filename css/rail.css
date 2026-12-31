@@ -488,3 +488,15 @@
 .film_list .sound_hint, .invitation a span {
   letter-spacing: normal;
 }
+
+/* 터치 화면의 가로 넘김은 모달 본문에서만 처리한다. */
+@media (pointer: coarse) {
+  .rail_case:not(.actual):is(.practice,.study,.inspect) {
+    touch-action: pan-y pinch-zoom;
+  }
+  .folio_book:disabled {
+    pointer-events: none;
+    opacity: 1;
+    cursor: default;
+  }
+}

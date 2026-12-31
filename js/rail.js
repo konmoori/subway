@@ -8,9 +8,17 @@ const inspect = find("inspect");
 export const railCases = [practice, study, cinema, find("invite")];
 const pad = n => String(n).padStart(2, "0");
 
+const sideways = matchMedia("(pointer: coarse)");
+const phone = matchMedia("(pointer: coarse) and (max-width: 700px), (pointer: coarse) and (max-height: 500px)");
+
 // 목록·작품집·확대 보기에서 같은 이동 규칙을 사용한다.
 function navigation(panel, draw) {
-  const fixedGrid = panel === practice && document.documentElement.classList.contains("touch_journey");
+  const hint = panel.querySelector(".folio_hint");
+  function updateHint() {
+    hint.textContent = sideways.matches ? "↔ 좌우로 스크롤" : "↕ 위아래 스크롤";
+  }
+  updateHint();
+  sideways.addEventListener("change", updateHint);
   const track = panel.querySelector(".album_track");
   const slider = track.querySelector("input");
   slider.oninput = () => move(slider.valueAsNumber - 1);
@@ -34,23 +42,24 @@ function navigation(panel, draw) {
   let last = 0;
   let turned = false;
   function canPage(direction) {
-    if (fixedGrid) return true;
     if (panel.classList.contains("actual")) return false;
+    if (sideways.matches) return true;
     return direction > 0
       ? panel.scrollTop + panel.clientHeight >= panel.scrollHeight - 2
       : panel.scrollTop <= 2;
   }
   panel.addEventListener("wheel", event => {
-    if (event.ctrlKey || !event.deltaY || !canPage(event.deltaY)) return;
+    const amount = sideways.matches ? event.deltaX : event.deltaY;
+    if (event.ctrlKey || !amount || !canPage(amount)) return;
     event.preventDefault();
     const now = performance.now();
-    if (now - last > 160 || delta * event.deltaY < 0) {
+    if (now - last > 160 || delta * amount < 0) {
       delta = 0;
       turned = false;
     }
     last = now;
     if (turned) return;
-    delta += event.deltaY * (event.deltaMode ? 40 : 1);
+    delta += amount * (event.deltaMode ? 40 : 1);
     if (Math.abs(delta) < 38) return;
     turned = true;
     move(current + Math.sign(delta));
@@ -71,7 +80,7 @@ function navigation(panel, draw) {
   };
   // 작은 가로 화면에서는 안내 문구까지 읽은 뒤 다음 장으로 넘긴다.
   panel.ontouchmove = event => {
-    if (fixedGrid || !origin || event.touches.length !== 1) return;
+    if (sideways.matches || !origin || event.touches.length !== 1) return;
     panel.scrollTop = startTop + origin.clientY - event.touches[0].clientY;
   };
   panel.ontouchcancel = () => { origin = null; };
@@ -80,9 +89,10 @@ function navigation(panel, draw) {
     const touch = event.changedTouches[0];
     const dx = touch.clientX - origin.clientX;
     const dy = origin.clientY - touch.clientY;
-    if (Math.abs(dy) > Math.max(42, Math.abs(dx)) && canPage(dy) && Math.abs(startTop - panel.scrollTop) < 3) {
+    const [along, across] = sideways.matches ? [-dx, dy] : [dy, dx];
+    if (Math.abs(along) > Math.max(42, Math.abs(across)) && canPage(along) && Math.abs(startTop - panel.scrollTop) < 3) {
       if (event.cancelable) event.preventDefault();
-      move(current + Math.sign(dy));
+      move(current + Math.sign(along));
     }
     origin = null;
   };
@@ -106,17 +116,11 @@ const enlarge = navigation(inspect, index => {
   const item = collection[index];
   full.firstElementChild.src = item.src;
   full.firstElementChild.alt = item.title;
-  const heading = inspect.querySelector("h2");
-  heading.textContent = item.title;
-  if (item.group === "SNS") {
-    const prefix = document.createElement("span");
-    prefix.lang = "en";
-    prefix.textContent = "SNS " + pad(index + 1) + " ·";
-    heading.prepend(prefix);
-  }
+
 });
 function preview(items, index) {
   collection = items;
+  inspect.querySelector("h2").textContent = items === images ? "개인디자인" : "실무디자인";
   enlarge(index, items.length);
   inspect.showModal();
 }
@@ -196,6 +200,18 @@ tabs.forEach((tab, i) => {
 // 가죽 앨범 안쪽 종이에 한 작품씩 올린다.
 const book = find("folio_book");
 const images = archive[1].images;
+// 휴대폰에서는 앨범 자체로 감상하고 확대 버튼을 포커스 대상에서 제외한다.
+function syncBookZoom() {
+  book.disabled = phone.matches;
+  if (phone.matches) {
+    book.removeAttribute("aria-label");
+    if (inspect.open && collection === images) inspect.close();
+  } else {
+    book.setAttribute("aria-label", "현재 작품 확대");
+  }
+}
+syncBookZoom();
+phone.addEventListener("change", syncBookZoom);
 const drawBook = renderPages(study, 1, ([art], items, index) => {
   book.replaceChildren(art);
   book.onclick = () => preview(items, index);
