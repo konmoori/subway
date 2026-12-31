@@ -43,7 +43,16 @@ export function openAlbum(items) {
       image.alt = caption;
       image.draggable = false;
       const label = document.createElement("figcaption");
-      label.textContent = caption;
+      // 파일 확장자와 영문 약어는 원래 자간으로 둔다.
+      for (const part of caption.split(/([A-Za-z.]+)/)) {
+        if (!/[A-Za-z]/.test(part)) label.append(part);
+        else {
+          const latin = document.createElement("span");
+          latin.lang = "en";
+          latin.textContent = part;
+          label.append(latin);
+        }
+      }
       figure.append(image, label);
       cards.push(figure);
     }

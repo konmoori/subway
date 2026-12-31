@@ -187,6 +187,14 @@
         <div class="proofs"></div>
         <div class="folio_nav">
           <output></output>
+          <span class="album_track">
+            <input
+              type="range"
+              min="1"
+              step="1"
+              aria-label="실무 디자인 목록 페이지"
+            />
+          </span>
           <span>↕ 스크롤로 넘기기</span>
         </div>
         <p class="rail_note">
@@ -204,6 +212,14 @@
         </button>
         <div class="folio_nav">
           <output></output>
+          <span class="album_track">
+            <input
+              type="range"
+              min="1"
+              step="1"
+              aria-label="개인 디자인 작품 페이지"
+            />
+          </span>
           <span>↕ 스크롤로 넘기기</span>
         </div>
         <p class="rail_note">
@@ -216,7 +232,10 @@
       <form method="dialog"><button aria-label="닫기">×</button></form>
       <div class="rail_inner">
         <h2 id="cinemaTitle">영상 콘텐츠</h2>
-        <video controls muted autoplay playsinline preload="metadata"></video>
+        <div class="film_screen">
+          <video controls muted autoplay playsinline preload="metadata"></video>
+          <div class="film_loading" role="status" hidden>로딩중</div>
+        </div>
         <output hidden></output>
         <p class="rail_note" aria-live="polite"></p>
         <div class="film_list" role="group" aria-label="상영작 선택"></div>
@@ -258,6 +277,14 @@
         </button>
         <div class="folio_nav">
           <output></output>
+          <span class="album_track">
+            <input
+              type="range"
+              min="1"
+              step="1"
+              aria-label="확대 작품 페이지"
+            />
+          </span>
           <span>↕ 스크롤로 넘기기</span>
         </div>
       </div>
@@ -439,7 +466,7 @@
         <div class="tools_layout">
           <div class="tools_poster">
             <span>05 &nbsp; / &nbsp; PORTFOLIO LINE</span>
-            <h2 id="toolsTitle">도구와 AI</h2>
+            <h2 id="toolsTitle">도구와 <span lang="en">AI</span></h2>
             <img src="img/cabin-ad.png" loading="lazy" alt="" />
             <div aria-hidden="true">TOOLS &amp; AI</div>
           </div>
@@ -450,7 +477,7 @@
             </div>
             <ul class="tools_list"></ul>
             <div class="tools_title">
-              <h3>AI 활용</h3>
+              <h3><span lang="en">AI</span> 활용</h3>
               <strong></strong>
             </div>
             <ul class="tools_ai"></ul>

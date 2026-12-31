@@ -4,7 +4,9 @@ const projectCase = document.querySelector(".project_case");
 function openProject(item, index) {
   projectCase.querySelector(".project_label span").textContent =
     "PROJECT  /  " + String(index + 1).padStart(2, "0");
-  projectCase.querySelector("#projectTitle").textContent = item.name;
+  const title = projectCase.querySelector("#projectTitle");
+  title.textContent = item.name;
+  title.lang = /[가-힣]/.test(item.name) ? "ko" : "en";
   projectCase.querySelector(".project_label small").textContent = item.type;
   const cover = projectCase.querySelector("img");
   [cover.src, cover.alt] = item.images[0];
@@ -86,7 +88,7 @@ document.addEventListener("touchstart", event => {
 document.addEventListener("touchmove", event => {
   if (!event.cancelable || event.touches.length !== 1 || window.visualViewport?.scale > 1) return;
   const popup = event.target.closest("dialog[open]");
-  if (!popup || event.target.closest("video")) return;
+  if (!popup || event.target.closest("video, input[type=range]")) return;
   const current = event.touches[0].clientY;
   const delta = fingerY - current;
   const horizontal = Math.abs(event.touches[0].clientX - fingerX) > Math.abs(delta);

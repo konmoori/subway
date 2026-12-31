@@ -10,6 +10,9 @@ const pad = n => String(n).padStart(2, "0");
 
 // 목록·작품집·확대 보기에서 같은 이동 규칙을 사용한다.
 function navigation(panel, draw) {
+  const track = panel.querySelector(".album_track");
+  const slider = track.querySelector("input");
+  slider.oninput = () => move(slider.valueAsNumber - 1);
   let current = 0;
   let count = 1;
   function move(index, length = count) {
@@ -18,6 +21,11 @@ function navigation(panel, draw) {
     current = (index + count) % count;
     panel.querySelector("output").value = pad(current + 1) + " / " + pad(count);
     panel.classList.toggle("backwards", backwards);
+    slider.max = count;
+    slider.value = current + 1;
+    slider.setAttribute("aria-valuetext", (current + 1) + " / " + count);
+    track.style.setProperty("--progress", (100 * (current + 1) / count) + "%");
+    track.style.setProperty("--step", (100 / count) + "%");
     draw(current);
   }
   // 한 번의 휠 입력과 뒤따르는 관성은 한 장으로 처리한다.
@@ -46,6 +54,7 @@ function navigation(panel, draw) {
     move(current + Math.sign(delta));
   }, { passive: false });
   panel.onkeydown = event => {
+    if (event.target === slider) return;
     if (["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "PageDown", "PageUp"].includes(event.key)) {
       event.preventDefault();
       move(current + (["ArrowRight", "PageDown", "ArrowDown"].includes(event.key) ? 1 : -1));
@@ -55,7 +64,7 @@ function navigation(panel, draw) {
   let startTop;
   panel.ontouchstart = event => {
     startTop = panel.scrollTop;
-    origin = event.touches.length === 1 && !panel.classList.contains("actual")
+    origin = event.target !== slider && event.touches.length === 1 && !panel.classList.contains("actual")
       ? event.touches[0] : null;
   };
   // 작은 가로 화면에서는 안내 문구까지 읽은 뒤 다음 장으로 넘긴다.
@@ -95,8 +104,14 @@ const enlarge = navigation(inspect, index => {
   const item = collection[index];
   full.firstElementChild.src = item.src;
   full.firstElementChild.alt = item.title;
-  inspect.querySelector("h2").textContent = item.group === "SNS"
-    ? "SNS " + pad(index + 1) + " · " + item.title : item.title;
+  const heading = inspect.querySelector("h2");
+  heading.textContent = item.title;
+  if (item.group === "SNS") {
+    const prefix = document.createElement("span");
+    prefix.lang = "en";
+    prefix.textContent = "SNS " + pad(index + 1) + " ·";
+    heading.prepend(prefix);
+  }
 });
 function preview(items, index) {
   collection = items;
@@ -149,58 +164,48 @@ const turn = navigation(study, index => {
 // 영상 전환 시에는 항상 음소거로 시작한다.
 const player = cinema.querySelector("video");
 const films = find("film_list");
-// 큰 원본은 저장소 제한에 맞게 나눈 조각을 순서대로 읽는다.
-let request;
-let movieUrl;
-const loading = cinema.querySelector("output");
+// 웹용 MP4는 전체 다운로드를 기다리지 않고 브라우저가 직접 재생한다.
+const loading = cinema.querySelector(".film_loading");
+const message = cinema.querySelector("output");
+let selection = 0;
 function stopFilm() {
-  request?.abort();
+  selection++;
   player.pause();
   player.removeAttribute("src");
   player.load();
-  if (movieUrl) URL.revokeObjectURL(movieUrl);
-  movieUrl = null;
+  loading.hidden = message.hidden = true;
+}
+function filmMessage(text) {
   loading.hidden = true;
+  message.value = text;
+  message.hidden = false;
 }
-function playMuted(src) {
-  player.muted = true;
-  player.src = src;
-  player.play().catch(error => {
-    if (error.name !== "AbortError" && cinema.open) {
-      loading.value = "재생 버튼을 눌러 영상을 시작해 주세요.";
-      loading.hidden = false;
-    }
-  });
+player.addEventListener("waiting", () => {
+  if (cinema.open && !player.paused && !player.error) loading.hidden = false;
+});
+for (const event of ["playing", "canplay", "ended"]) {
+  player.addEventListener(event, () => { loading.hidden = true; });
 }
-async function selectFilm(index) {
+player.addEventListener("playing", () => { message.hidden = true; });
+player.addEventListener("error", () => {
+  if (cinema.open && player.error) filmMessage("영상을 열 수 없습니다. 썸네일을 눌러 다시 시도해 주세요.");
+});
+function selectFilm(index) {
   stopFilm();
-  const [file, title, purpose, tools, count] = archive[2].films[index];
+  const active = selection;
+  const [file, title, purpose, tools] = archive[2].films[index];
   player.poster = "media/" + file + ".jpg";
   player.setAttribute("aria-label", title);
   cinema.querySelector("p").textContent = [purpose, tools].filter(Boolean).join("  ·  ");
   [...films.children].forEach((button, i) => button.setAttribute("aria-pressed", String(i === index)));
-  if (!count) {
-    playMuted("media/" + file + ".mp4");
-    return;
-  }
-  request = new AbortController();
-  const { signal } = request;
   loading.hidden = false;
-  try {
-    const parts = [];
-    for (let i = 1; i <= count; i++) {
-      loading.value = "영상 준비 중 · " + i + " / " + count;
-      const response = await fetch("media/" + file + "_" + i + ".mp4", { signal });
-      if (!response.ok) throw Error("영상 조각 누락");
-      parts.push(await response.blob());
+  player.muted = true;
+  player.src = "media/" + file + (file === "market" ? ".mp4" : "_web.mp4");
+  player.play().catch(error => {
+    if (selection === active && cinema.open && error.name === "NotAllowedError") {
+      filmMessage("재생 버튼을 눌러 영상을 시작해 주세요.");
     }
-    if (signal.aborted) return;
-    movieUrl = URL.createObjectURL(new Blob(parts, { type: "video/mp4" }));
-    playMuted(movieUrl);
-    loading.hidden = true;
-  } catch (error) {
-    if (!signal.aborted) loading.value = "영상을 열 수 없습니다. 썸네일을 눌러 다시 시도해 주세요.";
-  }
+  });
 }
 
 archive[2].films.forEach(([file, title], i) => {

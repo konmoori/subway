@@ -400,3 +400,84 @@
   margin-top: 14px;
   color: #ffdb97;
 }
+
+/* 성장 이야기와 같은 눈금과 금색 손잡이를 사용한다. */
+.folio_nav .album_track {
+  flex: 1;
+  max-width: 390px;
+  min-width: 48px;
+}
+.folio_nav input {
+  position: absolute;
+  inset: 50% -6px auto;
+  transform: translateY(-50%);
+  width: calc(100% + 12px);
+  height: 32px;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+  touch-action: none;
+  z-index: 1;
+}
+.folio_nav .album_track:focus-within {
+  outline: 2px solid #ffdf9f;
+  outline-offset: 6px;
+}
+@media (max-width: 600px) {
+  .folio_nav output {
+    min-width: 55px;
+    font-size: 14px;
+  }
+  .rail_case .folio_nav {
+    gap: 12px;
+  }
+  .rail_case .folio_nav span:last-child {
+    font-size: 12px;
+  }
+}
+
+/* 재생 대기 중에만 필름 릴을 표시한다. */
+.film_screen {
+  position: relative;
+}
+.film_loading:not([hidden]) {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: #07120ed1;
+  color: #ffe8b4;
+  font: 600 15px Pretendard, sans-serif;
+  pointer-events: none;
+}
+.film_loading::before {
+  content: "";
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  background: radial-gradient(circle, currentColor 0 2px, transparent 3px),
+    radial-gradient(circle, currentColor 0 4px, transparent 5px) 0 0 / 50% 50%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .film_loading::before {
+    animation: reel_spin 1.5s linear infinite;
+  }
+}
+@keyframes reel_spin {
+  to { transform: rotate(1turn); }
+}
+
+/* 영문 부제와 산세리프 설명은 기존 자간 유지 */
+.rail_inner h2, .film_list button, .invitation p, .invitation a {
+  letter-spacing: -.025em;
+}
+.invitation strong {
+  letter-spacing: .175em;
+}
+.film_list .sound_hint, .invitation a span {
+  letter-spacing: normal;
+}
