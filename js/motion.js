@@ -74,9 +74,41 @@ const driver = gsap.to(state, {
 render(motionTime(state.t));
 // 문이 화면을 가린 채 멈추면 가까운 쪽으로 이동한다.
 let settleTimer;
-addEventListener("scroll", () => {
+let swipe = null;
+// 손가락 이동에만 비례해 전진하고, 손을 떼면 관성으로 역을 건너뛰지 않는다.
+const touchGain = 0.6;
+addEventListener("touchstart", (event) => {
+  swipe = null;
+  if (event.touches.length !== 1 || document.querySelector("dialog[open]") ||
+      window.visualViewport?.scale > 1) return;
   clearTimeout(settleTimer);
-  if (reduced.matches) return;
+  const {clientX, clientY} = event.touches[0];
+  swipe = {x:clientX, y:clientY, top:scrollY, active:false};
+}, {passive:true});
+addEventListener("touchmove", (event) => {
+  if (!swipe || event.touches.length !== 1 || !event.cancelable) return;
+  const {clientX, clientY} = event.touches[0];
+  const dy = swipe.y - clientY;
+  if (!swipe.active && Math.abs(clientX - swipe.x) > Math.abs(dy)) {
+    swipe = null;
+    return;
+  }
+  event.preventDefault();
+  swipe.active = true;
+  scrollTo({top:swipe.top + dy * touchGain, behavior:"instant"});
+}, {passive:false});
+function endSwipe() {
+  const moved = swipe?.active;
+  swipe = null;
+  if (moved) settle();
+}
+addEventListener("touchend", endSwipe);
+addEventListener("touchcancel", endSwipe);
+
+addEventListener("scroll", settle);
+function settle() {
+  clearTimeout(settleTimer);
+  if (swipe || reduced.matches) return;
   settleTimer = setTimeout(() => {
     const t = motionTime(total * scrollY / (document.documentElement.scrollHeight - innerHeight));
     const mid = [3.75, 5.25, 6.75].find((n) => Math.abs(t - n) < 0.54);
@@ -87,4 +119,4 @@ addEventListener("scroll", () => {
       });
     }
   }, 600);
-});
+}
