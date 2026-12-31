@@ -49,6 +49,7 @@
     <link rel="stylesheet" href="css/main_style.css" />
     <link rel="stylesheet" href="css/media.css" />
     <link rel="stylesheet" href="css/interaction.css" />
+    <link rel="stylesheet" href="css/rail.css" />
     <link rel="stylesheet" href="css/media-detail.css" />
   </head>
 
@@ -129,11 +130,8 @@
       <!-- 종착역 -->
       <section id="exit" class="stage" aria-labelledby="exitTitle" hidden>
         <div class="walker"></div>
-        <button type="button" class="spot mail" aria-haspopup="dialog">
-          <span>연락처</span>
-        </button>
         <button type="button" class="spot letter" aria-haspopup="dialog">
-          <span>이력서</span>
+          <span>초대장</span>
         </button>
       </section>
       <div class="dust"></div>
@@ -168,46 +166,101 @@
         <button type="button" aria-haspopup="dialog">영상 콘텐츠</button>
       </div>
       <div id="exitPanel" hidden>
-        <h2 id="exitTitle">Contact</h2>
+        <h2 id="exitTitle">The Next Journey</h2>
         <p>함께해 주셔서 감사합니다. 다음 역에서 새로운 이야기를 시작해요.</p>
-        <button type="button" aria-haspopup="dialog">연락처</button>
-        <button type="button" aria-haspopup="dialog">이력서</button>
+        <button type="button" aria-haspopup="dialog">초대장</button>
         <button type="button" data-stop="0">처음으로</button>
         <button type="button" data-stop="2">프로젝트 다시 보기</button>
       </div>
     </aside>
 
-    <!-- 공통 상세 팝업 -->
-    <dialog aria-labelledby="detail">
+    <!-- 기록실과 종착역 -->
+    <dialog class="rail_case practice" aria-labelledby="practiceTitle">
       <form method="dialog"><button aria-label="닫기">×</button></form>
-      <article>
-        <small></small>
-        <h2 id="detail"></h2>
-        <strong></strong>
-        <p class="detail_description"></p>
-        <section data-field="role" hidden>
-          <h3>담당 역할</h3>
-          <p></p>
-        </section>
-        <section data-field="contribution" hidden>
-          <h3>기여 내용</h3>
-          <p></p>
-        </section>
-        <section data-field="tools" hidden>
-          <h3>사용 도구</h3>
-          <p></p>
-        </section>
-        <section data-field="education" hidden>
-          <h3>교육</h3>
-          <p></p>
-        </section>
-        <section data-field="certificates" hidden>
-          <h3>자격증</h3>
-          <p></p>
-        </section>
-        <!-- 항목마다 달라지는 미디어와 링크 -->
-        <div class="detail_media"></div>
-      </article>
+      <div class="rail_inner">
+        <h2 id="practiceTitle">실무 디자인</h2>
+        <div class="folio_tabs" role="group" aria-label="분야 선택">
+          <button type="button">전체 <span></span></button>
+          <button type="button">디지털 디자인 <span></span></button>
+          <button type="button">인쇄 디자인 <span></span></button>
+        </div>
+        <div class="proofs"></div>
+        <div class="folio_nav">
+          <output></output>
+          <span>↕ 스크롤로 넘기기</span>
+        </div>
+        <p class="rail_note">
+          제이에이치컴퍼니 재직 당시의 디자인 실무 경험을 바탕으로, 기존
+          작업물을 그대로 공개하지 않고 AI를 활용하여 재해석한 디자인입니다.
+        </p>
+      </div>
+    </dialog>
+    <dialog class="rail_case study" aria-labelledby="studyTitle">
+      <form method="dialog"><button aria-label="닫기">×</button></form>
+      <div class="rail_inner">
+        <h2 id="studyTitle">개인 디자인</h2>
+        <button class="folio_book" type="button" aria-label="현재 작품 확대">
+          <img alt="" />
+        </button>
+        <div class="folio_nav">
+          <output></output>
+          <span>↕ 스크롤로 넘기기</span>
+        </div>
+        <p class="rail_note">
+          천호 국제컴퓨터아트학원에서 타이포그래피와 색상, 레이아웃의 기본기를
+          익히며 만든 초기 그래픽·편집 디자인 작업입니다.
+        </p>
+      </div>
+    </dialog>
+    <dialog class="rail_case cinema" aria-labelledby="cinemaTitle">
+      <form method="dialog"><button aria-label="닫기">×</button></form>
+      <div class="rail_inner">
+        <h2 id="cinemaTitle">영상 콘텐츠</h2>
+        <video controls muted autoplay playsinline preload="metadata"></video>
+        <output hidden></output>
+        <p class="rail_note" aria-live="polite"></p>
+        <div class="film_list" role="group" aria-label="상영작 선택"></div>
+      </div>
+    </dialog>
+    <dialog class="rail_case invite" aria-labelledby="inviteTitle">
+      <form method="dialog"><button aria-label="닫기">×</button></form>
+      <div class="rail_inner">
+        <div class="letter_stack">
+          <div class="invitation">
+            <h2 id="inviteTitle">새로운 여정으로의 초대</h2>
+            <div lang="en">THE NEXT JOURNEY</div>
+            <p>
+              지금까지의 여정을 발판 삼아,<br />새로운 가능성을
+              디자인하겠습니다.
+            </p>
+            <strong>지효경</strong>
+            <a
+              href="media/resume.pdf"
+              download="지효경_이력서_및_자기소개서.pdf"
+              >이력서 및 자기소개서 <span>PDF 다운로드 ↓</span></a
+            >
+          </div>
+          <img src="img/rail/envelope_front.png" loading="lazy" alt="" />
+        </div>
+      </div>
+    </dialog>
+    <dialog class="rail_case inspect" aria-labelledby="inspectTitle">
+      <form method="dialog"><button aria-label="닫기">×</button></form>
+      <div class="rail_inner">
+        <h2 id="inspectTitle">작품 확대</h2>
+        <button
+          type="button"
+          class="full_art"
+          aria-label="원본 크기 전환"
+          aria-pressed="false"
+        >
+          <img alt="" />
+        </button>
+        <div class="folio_nav">
+          <output></output>
+          <span>↕ 스크롤로 넘기기</span>
+        </div>
+      </div>
     </dialog>
     <!-- 인형 자기소개 승차권 -->
     <dialog class="ticket" aria-labelledby="ticketTitle">

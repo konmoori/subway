@@ -1,0 +1,402 @@
+/* 프로젝트 모달을 공유하는 기록실 프레임 */
+.rail_case {
+  width: min(94vw,850px,max(600px,106dvh));
+  line-height: 1.5;
+  scrollbar-width: thin;
+  scrollbar-color: #b6955a #102522;
+}
+.rail_case form {
+  top: 12px;
+  z-index: 5;
+}
+.rail_case form button {
+  right: 12px;
+  top: 0;
+  display: grid;
+  place-items: center;
+  font-size: 0;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  color: #ffdfa6;
+}
+.rail_case form button::before,.rail_case form button::after {
+  content: "";
+  position: absolute;
+  width: 16px;
+  height: 1.5px;
+  background: currentColor;
+  transform: rotate(45deg);
+}
+.rail_case form button::after {
+  transform: rotate(-45deg);
+}
+.rail_case form button:hover {
+  color: white;
+}
+.rail_case .folio_nav span {
+  font-size: 14px;
+  color: #dfc291;
+}
+.rail_case:not(.actual):is(.practice,.study,.inspect) {
+  touch-action: pan-x pinch-zoom;
+}
+.sound_hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 5px;
+  color: #f8d694;
+  font: 500 13px Pretendard,sans-serif;
+}
+.sound_hint::before {
+  content: "♪";
+}
+.rail_inner {
+  border: 1px solid #c69c59;
+  border-radius: 7px;
+  padding: clamp(16px,2.5vh,28px) clamp(14px,3vw,38px);
+  text-align: center;
+  background: radial-gradient(ellipse at top,#27453d66,transparent 70%),repeating-linear-gradient(115deg,#0001 0 1px,transparent 1px 4px),#102522;
+}
+.rail_inner h2 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin: 0 30px 16px;
+  font: 600 clamp(21px,3.5vh,31px)/1.4 "Maru Buri",serif;
+}
+.rail_inner h2::before,.rail_inner h2::after {
+  content: "";
+  width: 9%;
+  height: 3px;
+  border-block: 1px solid #d8b471;
+}
+.rail_case :is(button,a) {
+  margin: 0;
+  text-shadow: none;
+}
+.rail_case :is(img,video) {
+  margin: 0;
+  max-height: none;
+}
+.rail_note {
+  margin: 12px auto 0;
+  max-width: 62ch;
+  color: #efdcb9;
+  font: 400 clamp(14px,1.75vh,16px)/1.55 Pretendard,sans-serif;
+  text-wrap: balance;
+}
+.folio_nav,.folio_tabs,.film_list {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(6px,1.3vw,16px);
+}
+.folio_nav {
+  margin-top: 14px;
+}
+.folio_nav output {
+  min-width: 78px;
+  font: 600 17px "Source Serif 4",serif;
+  letter-spacing: .06em;
+}
+.rail_case .folio_tabs button {
+  padding: 7px clamp(9px,1.6vw,22px);
+  background: #10211c;
+  font-weight: 600;
+  min-height: 38px;
+}
+.rail_case .folio_tabs button:is(:hover,[aria-pressed=true]) {
+  background: linear-gradient(#fff0ce,#dbb67c);
+  color: #261908;
+}
+.folio_tabs span {
+  font-size: .88em;
+}
+.proofs {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  grid-template-rows: repeat(2,min(24dvh,213px));
+  gap: 7px;
+  margin-top: 16px;
+  background: #d8bf96;
+  padding: 8px;
+  box-shadow: inset 0 1px 7px #40230b99;
+  border-radius: 4px;
+}
+.proofs button {
+  min-width: 0;
+  min-height: 0;
+  padding: 2px;
+  border: 1px solid #fffae4;
+  background: #f2e7d4;
+  box-shadow: 0 2px 4px #371d125e;
+  cursor: zoom-in;
+}
+.proofs img {
+  height: 100%;
+  object-fit: contain;
+}
+.proofs button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px #4a310ca6;
+}
+/* 가죽 표지의 종이 영역 */
+.folio_book {
+  position: relative;
+  display: block;
+  width: min(100%,80dvh);
+  aspect-ratio: 1492/1054;
+  margin-inline: auto!important;
+  padding: 0;
+  border: 0;
+  background: url(../img/rail/landscape_album.png) center/contain no-repeat;
+  cursor: zoom-in;
+}
+.folio_book img {
+  position: absolute;
+  width: 76%;
+  height: 76%;
+  left: 13.7%;
+  top: 12%;
+  object-fit: contain;
+  transform-origin: left;
+}
+.backwards .folio_book img {
+  transform-origin: right;
+}
+.inspect {
+  width: 96vw;
+  max-height: 96dvh;
+}
+.inspect .rail_inner {
+  padding: 14px;
+}
+.inspect h2 {
+  font-size: 19px;
+  margin-bottom: 10px;
+}
+.full_art {
+  display: block;
+  width: 100%;
+  height: calc(94dvh - 150px);
+  overflow: auto;
+  padding: 0;
+  border: 0;
+  background: #091612;
+  cursor: zoom-in;
+}
+.full_art img {
+  height: 100%;
+  object-fit: contain;
+}
+.actual .full_art {
+  cursor: zoom-out;
+}
+.actual .full_art img {
+  width: auto;
+  height: auto;
+  min-width: 100%;
+  max-width: none;
+}
+/* 상영관 */
+.cinema {
+  width: min(94vw,840px,max(540px,98dvh));
+}
+.cinema video {
+  aspect-ratio: 16/9;
+  object-fit: contain;
+  background: black;
+  box-shadow: 0 0 0 4px #120f0b,0 0 0 5px #b28d57;
+}
+.cinema .rail_note {
+  margin: 16px auto;
+}
+.film_list button {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: none;
+  font: 600 15px "Maru Buri",serif;
+  padding: 0;
+}
+.film_list img {
+  aspect-ratio: 16/8;
+  object-fit: cover;
+  border-radius: 3px;
+  border: 2px solid #947c56;
+  margin-bottom: 8px;
+}
+.film_list [aria-pressed=true] {
+  color: #ffda8d;
+}
+.film_list [aria-pressed=true] img {
+  border-color: #ffe2a8;
+  box-shadow: 0 0 0 2px #b98b45;
+}
+/* 초대장과 봉투는 다른 레이어 */
+.invite {
+  width: min(94vw,690px,max(440px,86dvh));
+}
+.invite .rail_inner {
+  padding: 32px 10px 6px;
+  overflow: hidden;
+}
+.letter_stack {
+  position: relative;
+  container-type: inline-size;
+  overflow: hidden;
+}
+.invitation {
+  width: 87%;
+  margin: 4px auto 6%;
+  padding: 12% 2% 25%;
+  color: #332111;
+  background: radial-gradient(ellipse,#fff6df,#f0d6aa);
+  outline: 4px double #ac8146;
+  outline-offset: -12px;
+  box-shadow: 0 4px 18px #0008;
+  font: 600 clamp(14px,3cqw,19px)/1.65 "Maru Buri",serif;
+}
+.invitation h2 {
+  margin: 0;
+  font-size: clamp(19px,5.6cqw,35px);
+}
+.invitation h2::before,.invitation h2::after {
+  display: none;
+}
+.invitation div {
+  letter-spacing: .2em;
+  font: 600 clamp(11px,2.6cqw,16px) "Source Serif 4",serif;
+  color: #795529;
+  margin: 2% 0 5%;
+}
+.invitation p {
+  margin: 0;
+}
+.invitation strong {
+  display: block;
+  margin: 2% auto 4%;
+  letter-spacing: .2em;
+}
+.invitation a {
+  display: inline-flex;
+  align-items: center;
+  flex-direction: column;
+  padding: 2% 8%;
+  color: #ffedc7;
+  background: #102522;
+  border: 3px double #ae9055;
+  border-radius: 9px;
+  box-shadow: 0 3px 4px #542e1644;
+}
+.invitation a span {
+  font: 500 13px Pretendard,sans-serif;
+}
+.letter_stack img {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  pointer-events: none;
+}
+@media (max-width:600px) {
+  .rail_case {
+    padding: 4px;
+  }
+  .rail_inner {
+    padding-inline: 10px;
+  }
+  .rail_inner h2 {
+    gap: 6px;
+    margin-inline: 32px;
+  }
+  .rail_case .folio_tabs button {
+    padding: 5px 4px;
+    font-size: 13px;
+    flex: auto;
+  }
+  .proofs {
+    grid-template-columns: repeat(2,1fr);
+    grid-template-rows: repeat(3,min(16dvh,38vw));
+    gap: 4px;
+    padding: 5px;
+  }
+  .film_list button {
+    font-size: 13px;
+  }
+  .invitation {
+    width: 95%;
+    padding: 44px 10px 27%;
+  }
+  .invitation h2 {
+    margin: 0;
+  }
+  .invite .rail_inner {
+    padding-top: 48px;
+  }
+  .rail_case form {
+    top: 10px;
+  }
+  .rail_case form button {
+    right: 10px;
+    width: 32px;
+    height: 32px;
+  }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .practice[open] .proofs {
+    animation: file_in .42s .36s both;
+  }
+  .study[open] .folio_book {
+    animation: open_book .55s .32s both;
+  }
+  .study[open] .folio_book img {
+    animation: paper_turn .26s both;
+  }
+  .cinema[open] video {
+    animation: switch_on .36s .33s both;
+  }
+  .invite[open] .invitation {
+    animation: letter_up .72s .34s both;
+  }
+}
+@keyframes file_in {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+@keyframes open_book {
+  from {
+    transform: perspective(950px) rotateX(29deg);
+    opacity: 0;
+  }
+}
+@keyframes paper_turn {
+  from {
+    opacity: .2;
+    transform: scaleX(.97);
+  }
+}
+@keyframes switch_on {
+  from {
+    transform: scale(.3,.008);
+  } 45% {
+    transform: scale(1,.025);
+  }
+}
+@keyframes letter_up {
+  from {
+    transform: translateY(65%);
+    opacity: 0;
+  }
+}
+
+
+.cinema output:not([hidden]) {
+  display: block;
+  margin-top: 14px;
+  color: #ffdb97;
+}

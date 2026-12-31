@@ -1,4 +1,4 @@
-.loaded:where(:not(#cabin)) .spot.selected:where(:not(.drawer, .mail)) {
+.loaded:where(:not(#cabin)) .spot.selected:where(:not(.drawer)) {
   background-image: inherit;
   transition: transform 0.52s;
 }
@@ -191,8 +191,7 @@
   position: absolute;
   pointer-events: none;
 }
-.part_drawer,
-.part_mail {
+.part_drawer {
   transition:
     transform 0.48s cubic-bezier(0.2, 0.75, 0.3, 1),
     filter 0.4s;
@@ -201,19 +200,13 @@
   --open: translateY(13%) scale(1.055);
   transform-origin: 50% 0;
 }
-.part_mail {
-  --open: perspective(90cqw) rotateY(-29deg);
-  transform-origin: 6% 50%;
-}
 @media (hover: hover) and (pointer: fine) {
-  #archive:has(.drawer:hover) .part_drawer,
-  #exit:has(.mail:hover) .part_mail {
+  #archive:has(.drawer:hover) .part_drawer {
     transform: var(--open);
     filter: brightness(1.13) drop-shadow(0 4px 3px #170800ac);
   }
 }
-#archive:has(.drawer:is(:focus-visible, :active, .selected)) .part_drawer,
-#exit:has(.mail:is(:focus-visible, :active, .selected)) .part_mail {
+#archive:has(.drawer:is(:focus-visible, :active, .selected)) .part_drawer {
   transform: var(--open);
   filter: brightness(1.13) drop-shadow(0 4px 3px #170800ac);
 }

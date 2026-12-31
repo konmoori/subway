@@ -2,6 +2,7 @@ export const album = document.querySelector(".album");
 const pages = album.querySelector(".album_photos");
 const counter = album.querySelector("output");
 const hint = album.querySelector(".album_hint");
+const sideways = matchMedia("(pointer: coarse), (max-width: 1024px)");
 const single = matchMedia("(max-width: 720px)");
 const track = album.querySelector(".album_track");
 const cards = [];
@@ -20,7 +21,8 @@ function render() {
   counter.value = page + " / " + total;
   track.style.setProperty("--progress", (100 * page / total) + "%");
   track.style.setProperty("--step", (100 / total) + "%");
-  hint.textContent = page === total ? "↑ 위로 스크롤" : "↓ 아래로 스크롤";
+  pages.setAttribute("aria-label", sideways.matches ? "사진 일기장, 옆으로 스크롤하여 보기" : "사진 일기장, 세로로 스크롤하여 보기");
+  hint.textContent = sideways.matches ? (page === total ? "→ 옆으로 스크롤" : "← 옆으로 스크롤") : page === total ? "↑ 위로 스크롤" : "↓ 아래로 스크롤";
 }
 
 function move(step) {
@@ -51,6 +53,7 @@ export function openAlbum(items) {
   album.showModal();
   album.scrollTop = 0;
 }
+sideways.addEventListener("change", () => { if (album.open) render(); });
 single.addEventListener("change", () => { if (album.open) render(); });
 album.addEventListener("keydown", event => {
   const step = {ArrowLeft:-1, ArrowUp:-1, PageUp:-1, ArrowRight:1, ArrowDown:1, PageDown:1}[event.key];
@@ -60,13 +63,14 @@ album.addEventListener("keydown", event => {
 });
 
 album.addEventListener("wheel", event => {
-  if (event.ctrlKey || !event.deltaY || album.scrollHeight > album.clientHeight + 2 && !pages.contains(event.target)) return;
+  const delta = sideways.matches ? event.deltaX : event.deltaY;
+  if (event.ctrlKey || !delta || album.scrollHeight > album.clientHeight + 2 && !pages.contains(event.target)) return;
   event.preventDefault();
   const now = performance.now();
-  if (now - lastWheel > 160 || wheelSum * event.deltaY < 0) wheelSum = 0;
+  if (now - lastWheel > 160 || wheelSum * delta < 0) wheelSum = 0;
   lastWheel = now;
   if (now - lastTurn < 360) return;
-  wheelSum += event.deltaY * (event.deltaMode === 0 ? 1 : 40);
+  wheelSum += delta * (event.deltaMode === 0 ? 1 : 40);
   if (Math.abs(wheelSum) < 35) return;
   move(Math.sign(wheelSum));
   wheelSum = 0;
@@ -82,5 +86,6 @@ pages.addEventListener("touchend", e => {
   const dy = touch.clientY - e.changedTouches[0].clientY;
   const dx = touch.clientX - e.changedTouches[0].clientX;
   touch = null;
-  if (Math.abs(dy) > Math.max(36, Math.abs(dx))) move(Math.sign(dy));
+  const [along, across] = sideways.matches ? [dx, dy] : [dy, dx];
+  if (Math.abs(along) > Math.max(36, Math.abs(across))) move(Math.sign(along));
 });

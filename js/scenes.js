@@ -1,4 +1,4 @@
-import { projects, archive, cabinItems, contact } from "../content.js";
+import { projects, archive, cabinItems, journey } from "../content.js";
 import { show } from "./viewer.js";
 
 // name, object center and size as percentages of the painted scene
@@ -34,9 +34,8 @@ const scenes = [
   ],
   [
     "exit",
-    contact,
+    journey,
     [
-      ["mail", 13, 47, 13, 34],
       ["letter", 30, 54, 17, 19],
     ],
   ],
@@ -85,7 +84,6 @@ mountCabin(document.getElementById("cabin"));
 // The fixed inset hides the old front. Decode both before revealing either.
 const stationParts = {
   archive: ["drawer", 280, 339, 94, 76],
-  exit: ["mail", 149, 371, 164, 312],
 };
 async function mountStationPart(scene, [kind, x, y, w, h]) {
   const layers = ["inside", "front"].map((side) => {
@@ -114,7 +112,6 @@ async function mountStationPart(scene, [kind, x, y, w, h]) {
 const panels = scenes.map(([id, items, spots]) => {
   const scene = document.getElementById(id);
   const panel = document.getElementById(id + "Panel");
-  const title = panel.querySelector("h2").textContent;
   const buttons = scene.querySelectorAll(".spot");
   const shortcuts = panel.querySelectorAll('[aria-haspopup="dialog"]');
 
@@ -147,7 +144,7 @@ const panels = scenes.map(([id, items, spots]) => {
         spot.classList.add("selected");
         scene.classList.add("zoomed");
       }
-      show(item, title);
+      show(item);
     };
   });
   return panel;
@@ -180,7 +177,7 @@ export function travel(t, index) {
     if (id === "exit") {
       const progress = reduced.matches
         ? 0
-        : gsap.utils.clamp(0, 1, (t - 7.25) / 0.75);
+        : gsap.utils.clamp(0, 1, (t - 7.35) / 0.65);
       scene.style.scale = 1 + 0.08 * progress;
       scene.style.translate = "0 " + progress * 2 + "%";
       scene.style.filter = "brightness(" + (1 + progress * 0.17) + ")";

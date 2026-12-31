@@ -1,11 +1,4 @@
 // 공개가 승인된 자료만 추가. 링크는 [표시명, https 주소], 이미지는 [경로, 대체 텍스트].
-export const profile = {
-  email: "",
-  phone: "",
-  resume: "",
-  education: "국제컴퓨터아트학원 · 그래픽 및 편집 디자인",
-  certificates: "",
-};
 export const projects = [
   {
     name: "주합",
@@ -37,26 +30,50 @@ export const projects = [
     ],
   },
 ];
+// 실무 이미지 순서와 작품명. 블로그 헤더는 SNS 묶음 다음에 표시한다.
+const digital = [
+  "가을 스킨케어 위크", "뷰티 체험단 모집", "블로그 헤더 · 섬세한 상담",
+  "여성 의료진 상담", "나를 돌보는 시간", "여성 건강 가이드",
+  "초음파 케어", "나의 건강 체크", "나를 위한 케어", "탄력 케어 프로그램",
+  "빛을 머금은 피부", "건강 관리 노트", "가벼운 바디 케어",
+  "나에게 필요한 상담", "피부 본연의 컨디션", "레이저 제모 상담",
+].map((title, i) => ({
+  title,
+  group: i === 2 ? "블로그 헤더" : "SNS",
+  src: "img/practice/digital" + (i + 1) + ".png",
+}));
+const print = [
+  "새학기 원생 모집 현수막", "헤어 이벤트 전단", "영어학원 전단",
+  "동물병원 홍보물", "한국 방문 안내 리플릿", "바디 테라피 배너", "상품권",
+].map((title, i) => ({
+  title,
+  group: "인쇄",
+  src: "img/practice/print0" + (i + 1) + ".png",
+}));
+
 export const archive = [
   {
     name: "실무 디자인",
-    type: "제이에이치컴퍼니",
-    text: "SNS 광고와 해외 환자 대상 홍보물부터 웹 배너, 상세페이지, 스마트스토어 콘텐츠까지 제작했습니다. 인쇄물로는 전단지, 현수막, POP를 작업했습니다.",
-    images: [],
+    digital: [...digital.filter(item => item.group === "SNS"), digital[2]],
+    print,
   },
   {
     name: "개인 디자인",
-    type: "국제컴퓨터아트학원",
-    text: "그래픽 디자인 · 편집 디자인",
-    images: [],
+    images: Array.from({ length: 15 }, (_, i) => ({
+      src: "img/study/" + (i + 1) + ".jpg",
+      title: "그래픽·편집 디자인 연습 " + (i + 1),
+    })),
   },
   {
     name: "영상 콘텐츠",
-    type: "메인 비주얼",
-    text: "광장시장 웹사이트 리뉴얼의 첫 화면에 쓰인 메인 비주얼 영상을 제작했습니다.",
-    videos: [],
+    films: [
+      ["market", "광장시장", "광장시장 웹사이트 첫 화면을 위한 메인 비주얼 영상입니다.", "Sora AI · Premiere Pro"],
+      ["design", "디자인 영상", "국제컴퓨터아트학원에서 만든 디자인 작업을 영상으로 엮었습니다.", null, 2],
+      ["pool", "수박수영장", "광진구 육아종합지원센터 서울형키즈카페에서 어린이 놀이 프로그램을 위해 기획하고 제작했습니다.", "Google Vids · Suno", 3],
+    ],
   },
 ];
+export const journey = [{ name: "초대장" }];
 export const cabinItems = [
   {
     name: "자기소개",
@@ -156,20 +173,5 @@ export const cabinItems = [
       { file: "memory_09.jpg", caption: "옆자리 세빈..보고시퍼.jpg" },
       { file: "memory_02.jpg", caption: "수박 수영장 끝.jpg" },
     ],
-  },
-];
-export const contact = [
-  {
-    name: "연락처",
-    type: "다음 여정",
-    text:
-      profile.email || profile.phone
-        ? "함께 만들고 싶은 이야기를 들려주세요."
-        : "아직 공개된 연락처가 없습니다.",
-  },
-  {
-    name: "이력서",
-    type: "지효경",
-    text: profile.resume ? "" : "공개용 이력서가 아직 등록되지 않았습니다.",
   },
 ];

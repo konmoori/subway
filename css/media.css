@@ -56,15 +56,8 @@
     right: calc(50% + 17px);
     top: auto;
   }
-  .mail span {
-    top: auto;
-    bottom: calc(50% + 17px);
-  }
   #cabin .book span {
     translate: 6% 0;
-  }
-  .mail span {
-    translate: 18% 0;
   }
 }
 @media (max-aspect-ratio: 3/4) {

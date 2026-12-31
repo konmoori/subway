@@ -422,7 +422,7 @@ nav [aria-current]:before {
   border-radius: 4px;
 }
 :where(.stage:not(#cabin))
-  .spot:where(:not(.drawer, .mail)):is(
+  .spot:where(:not(.drawer)):is(
     :hover,
     :focus-visible,
     :active,
@@ -1771,7 +1771,7 @@ body:has(.tools_frame[open]) #cabin .spot {
 }
 
 /* 프로젝트역 전시 포스터 */
-.project_case {
+:is(.project_case, .rail_case) {
   width: min(872px, 94vw, max(620px, calc(157dvh - 250px)));
   max-height: 92dvh;
   padding: 7px;
@@ -1784,7 +1784,7 @@ body:has(.tools_frame[open]) #cabin .spot {
     inset 0 0 0 3px #0e201c;
   overscroll-behavior: contain;
 }
-.project_case::backdrop {
+:is(.project_case, .rail_case)::backdrop {
   background: #090a09aa;
   backdrop-filter: blur(5px);
 }
@@ -1793,12 +1793,12 @@ body:has(.tools_frame[open]) #cabin .spot {
   border-radius: 7px;
   padding: 14px clamp(28px, 3.5vw, 44px);
 }
-.project_case form {
+:is(.project_case, .rail_case) form {
   z-index: 1;
   top: 10px;
   margin: 0;
 }
-.project_case form button {
+:is(.project_case, .rail_case) form button {
   position: absolute;
   right: -6px;
   top: 12px;
@@ -1932,7 +1932,7 @@ body:has(.tools_frame[open]) #cabin .spot {
   .project_label small {
     font-size: 13px;
   }
-  .project_case form button {
+  :is(.project_case, .rail_case) form button {
     right: 0;
   }
   .project_links {
@@ -1944,5 +1944,12 @@ body:has(.tools_frame[open]) #cabin .spot {
     max-width: none;
     font-size: 15px;
     min-height: 44px;
+  }
+}
+
+/* 터치 일기장은 세로 스크롤을 브라우저에 맡긴다. */
+@media (pointer: coarse), (max-width: 1024px) {
+  .album .album_photos {
+    touch-action: pan-y pinch-zoom;
   }
 }

@@ -1,6 +1,6 @@
 import { travel } from "./scenes.js";
 gsap.registerPlugin(ScrollTrigger);
-const stops = [0, 3, 4.5, 6, 8];
+const stops = [0, 3, 4.5, 6, 7.32];
 const stations = stops.slice(1, 4);
 const hold = Number(
   getComputedStyle(document.body).getPropertyValue("--station_hold"),
@@ -30,8 +30,12 @@ function scrollPosition(time) {
 
 const nav = document.querySelector("nav");
 function go(i) {
-  scrollTo(0, scrollPosition(stops[i]));
-  driver.scrollTrigger.update();
+  // 진행 중인 자동 정차와 문 전환 보간을 끝내고 선택한 역으로 바로 이동한다.
+  clearTimeout(settleTimer);
+  swipe = null;
+  scrollTo({ top: scrollPosition(stops[i]), behavior: "instant" });
+  ScrollTrigger.update();
+  driver.scrollTrigger.getTween()?.progress(1);
   driver.progress(scrollDistance(stops[i]) / total);
   render(stops[i]);
 }
