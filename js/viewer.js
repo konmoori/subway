@@ -102,6 +102,8 @@ export function show(item, group) {
   if (projectIndex !== -1) return openProject(item, projectIndex);
   if (item === cabinItems[0]) {
     ticket.querySelector(".ticket_text").textContent = item.text;
+    const portrait = ticket.querySelector("[data-portrait]");
+    if (!portrait.hasAttribute("src")) portrait.src = portrait.dataset.portrait;
     ticket.showModal();
     alignTicket();
     signResize.observe(certSign);

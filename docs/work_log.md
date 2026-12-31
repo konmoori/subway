@@ -145,3 +145,4 @@
 - index.html, js/viewer.js, content.js, css/main_style.css와 img/juhap.webp, mmca.webp, ttubeok.svg 적용. 두 Figma 기획서 표지와 뚜벅 원본 로고 사용. 뚜벅 화면 모음 시안 제외. MMCA 배포 전 버튼 비활성.
 - Edge 1440/390/320px 모달 3개 이미지, 새 탭 href, 닫기 동작 확인. Figma 공개 미리보기와 주합 HTTP 200 확인, 실제 방문자 권한·실기기 미확인. 배포 없음.
 - 프로젝트 모달 3종 안쪽 여백 확대, 뚜벅 로고 가로·세로 2/3로 축소(css/main_style.css). Edge 1440/390/320px 크기, 링크, 닫기 확인. 실기기 미확인.
+- 카카오 공유 보완(index.html, js/viewer.js): OG 및 첫 이미지 지정, 자기소개 열 때 사진 로드. content.js MMCA 배포 연결. 게시된 OG 파일 일치, MMCA HTTP 200. Edge 1440/390/320px 태그, 사진, 버튼 새 탭 주소 확인. 모바일 카카오톡 캐시 미확인, 배포 없음.

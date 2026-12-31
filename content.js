@@ -13,7 +13,7 @@ export const projects=[
    name:'MMCA',type:'웹 리뉴얼',
    images:[['img/mmca.webp','MMCA 디지털 경험 리뉴얼 기획서 표지']],
    links:[
-     ['프로토타입 보기',''], // 배포 후 주소 입력
+     ['프로토타입 보기','https://konmoori.github.io/mmca02/'],
      ['기획서 보기','https://www.figma.com/deck/ZpcV6KILknzOZNoh1LiuoD']
    ]
  },
