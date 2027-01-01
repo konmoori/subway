@@ -170,3 +170,5 @@
 - 2027-01-01 css/main_style.css 출발역 화살표만 5px 위로 조정. CSS 확인, 실기기 미확인. 되돌림 없음.
 - 2027-01-01 index.html 우측 상단 화살표를 scroll 왼쪽으로 이동. Edge 아카이브 캡처, 실기기 미확인. 되돌림 없음.
 - 2027-01-01 css/main_style.css 우측 상단 .station_scroll만 3px 위로 이동. CSS 확인, 실기기 미확인. 되돌림 없음.
+- 2027-01-01 종착역 media/resume.pdf 교체 및 index.html 다운로드 캐시 버전 변경. Edge 로컬 다운로드 원본 일치 확인. 도메인 변경·배포 없음. 되돌림 없음.
+- 2027-01-01 css/rail.css 초대장 내용 8px, 작은 화면 5px 하향, 포부 두 줄 Pretendard 적용. Edge 360·820·1440px 버튼과 문구 확인. 실기기·배포 미확인. 되돌림 없음.

@@ -255,7 +255,7 @@
 .invitation {
   width: 87%;
   margin: 4px auto 6%;
-  padding: 12% 2% 25%;
+  padding: calc(12% + 8px) 2% calc(25% - 8px);
   color: #332111;
   background: radial-gradient(ellipse,#fff6df,#f0d6aa);
   outline: 4px double #ac8146;
@@ -278,6 +278,8 @@
 }
 .invitation p {
   margin: 0;
+  font-family: Pretendard, sans-serif;
+  font-weight: 300;
 }
 .invitation strong {
   display: block;
@@ -335,7 +337,7 @@
   }
   .invitation {
     width: 95%;
-    padding: 44px 10px 27%;
+    padding: 49px 10px calc(27% - 5px);
   }
   .invitation h2 {
     margin: 0;
@@ -479,7 +481,7 @@
 }
 
 /* 영문 부제와 산세리프 설명은 기존 자간 유지 */
-.rail_inner h2, .film_list button, .invitation p, .invitation a {
+.rail_inner h2, .film_list button, .invitation a {
   letter-spacing: -.025em;
 }
 .invitation strong {
