@@ -6,6 +6,11 @@ const sideways = matchMedia("(pointer: coarse), (max-width: 1024px)");
 const single = matchMedia("(max-width: 720px)");
 const track = album.querySelector(".album_track");
 const cards = [];
+const previous = album.querySelector('[data-step="-1"]');
+const next = album.querySelector('[data-step="1"]');
+previous.onclick = () => move(-1);
+next.onclick = () => move(1);
+let revision = 0;
 let first = 0;
 let wheelSum = 0, lastWheel = 0, lastTurn = -Infinity;
 
@@ -14,10 +19,23 @@ function render() {
   first -= first % count;
   const total = Math.ceil(cards.length / count);
   const page = first / count + 1;
-  pages.replaceChildren(...cards.slice(first, first + count));
-  for (const card of cards.slice(first + count, first + 2 * count)) {
-    card.querySelector("img").loading = "eager";
-  }
+  const token = ++revision;
+  const visible = cards.slice(first, first + count);
+  previous.disabled = page === 1;
+  next.disabled = page === total;
+  // 사진을 읽는 동안 이전 장을 유지하고, 뒤늦게 끝난 요청은 무시한다.
+  const ready = visible.map(card => {
+    const image = card.querySelector("img");
+    image.loading = "eager";
+    return image.decode();
+  });
+  Promise.allSettled(ready).then(() => {
+    if (token !== revision || !album.open) return;
+    pages.replaceChildren(...visible);
+    for (const card of cards.slice(Math.max(0, first - count), first + 2 * count)) {
+      card.querySelector("img").loading = "eager";
+    }
+  });
   counter.value = page + " / " + total;
   track.style.setProperty("--progress", (100 * page / total) + "%");
   track.style.setProperty("--step", (100 / total) + "%");

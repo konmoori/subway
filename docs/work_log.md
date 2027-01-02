@@ -172,3 +172,4 @@
 - 2027-01-01 css/main_style.css 우측 상단 .station_scroll만 3px 위로 이동. CSS 확인, 실기기 미확인. 되돌림 없음.
 - 2027-01-01 종착역 media/resume.pdf 교체 및 index.html 다운로드 캐시 버전 변경. Edge 로컬 다운로드 원본 일치 확인. 도메인 변경·배포 없음. 되돌림 없음.
 - 2027-01-01 css/rail.css 초대장 내용 8px, 작은 화면 5px 하향, 포부 두 줄 Pretendard 적용. Edge 360·820·1440px 버튼과 문구 확인. 실기기·배포 미확인. 되돌림 없음.
+- 2027-01-03 index.html, .gitignore, media PDF 교체 및 구 경로 제거. css/main_style.css·rail.css, js/motion.js·rail.js·album.js. 열차 문과 객실 노출 범위 동기화, 확대 사본 우선 표시와 최신 원본만 교체, 앨범·실무 전환과 이전/다음 버튼. Edge 모바일·태블릿 가로세로·PC 총 11종에서 버튼·스크롤·5회 연속 이동·PDF 일치/구 주소 404 확인. 390·820·1180px 도어 프레임 점검. 실기기 깜빡임 재현 및 배포, 외부 캐시 삭제 미확인. 되돌림 없음.

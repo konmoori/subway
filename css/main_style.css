@@ -97,6 +97,7 @@ h1 {
   transform: translateX(-102%);
 }
 #opening {
+  isolation: isolate;
   position: absolute;
   inset: 19.6% 37.1% 17.3% 37.45%;
   overflow: hidden;
@@ -112,11 +113,14 @@ h1 {
   background: url(../img/cabin.webp) center/cover;
 }
 #inside {
+  /* 객실 이미지는 문 사이의 실제 틈에서만 보인다. */
+  clip-path: inset(0% 50%);
   filter: brightness(1.35);
   box-shadow: inset 0 0 45px #311909;
 }
 #opening #left,
 #opening #right {
+  z-index: 1;
   width: 50%;
   background-size: 786% 158.5%;
   background-position: 42.9% 53.1%;

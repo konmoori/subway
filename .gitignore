@@ -10,7 +10,7 @@ private/
 tests/output/
 
 # 포트폴리오 웹용 파일만 포함
-!media/resume.pdf
+!media/resume_0a55c2bc.pdf
 !media/market.mp4
 !media/design_[12].mp4
 !media/pool_[123].mp4

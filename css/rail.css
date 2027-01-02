@@ -440,7 +440,7 @@
   .rail_case .folio_nav {
     gap: 12px;
   }
-  .rail_case .folio_nav span:last-child {
+  .rail_case .folio_nav .folio_hint {
     font-size: 12px;
   }
 }
@@ -500,5 +500,114 @@
     pointer-events: none;
     opacity: 1;
     cursor: default;
+  }
+}
+
+/* 진행바 옆의 이전·다음 버튼은 스크롤과 같은 페이지 상태를 사용한다. */
+:is(.rail_case, .album) .page_arrow {
+  position: relative;
+  flex: 0 0 36px;
+  display: grid;
+  place-items: center;
+  height: 36px;
+  margin: 0;
+  padding: 0;
+  background: #112823;
+  color: #ffdda3;
+  border: 1px solid #c9a569;
+  border-radius: 50%;
+}
+.page_arrow::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: translateX(2px) rotate(135deg);
+}
+.page_arrow[data-step="1"]::before {
+  transform: translateX(-2px) rotate(-45deg);
+}
+:is(.rail_case, .album) .page_arrow:is(:focus-visible, :active) {
+  color: #162921;
+  background: #ffdda3;
+}
+.album .page_arrow:disabled {
+  opacity: .45;
+  cursor: default;
+}
+.album_controls .album_track {
+  flex: 1;
+  max-width: 390px;
+}
+.rail_case .folio_nav, .album_controls {
+  gap: clamp(8px, 1.5vw, 18px);
+}
+.rail_case .folio_nav {
+  margin-top: 8px;
+}
+@media (max-width: 600px) {
+  .rail_case .folio_nav, .album_controls {
+    gap: 7px;
+  }
+  .folio_nav output, .album_controls output {
+    font-size: 13px;
+    min-width: 46px;
+    letter-spacing: .02em;
+  }
+  .rail_case .folio_nav .folio_hint, .album_hint {
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  .folio_nav .album_track {
+    min-width: 24px;
+  }
+  :is(.rail_case, .album) .page_arrow {
+    flex-basis: 32px;
+    height: 32px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .practice[open] .proofs button,
+  .inspect[open] .full_art img,
+  .album[open] .album_photos figure {
+    animation: page_arrive .26s ease-out both;
+  }
+}
+@keyframes page_arrive {
+  from {
+    opacity: .35;
+    scale: .97 1;
+  }
+}
+
+/* 가로로 든 휴대폰에서도 페이지 버튼과 안내문까지 한 화면에 배치한다. */
+@media (orientation: landscape) and (max-height: 540px) {
+  .study .rail_inner {
+    padding: 7px 18px;
+  }
+  .study .rail_inner h2 {
+    font-size: 19px;
+    margin-bottom: 4px;
+  }
+  .study .folio_book {
+    width: min(100%, calc(80 * var(--panel-unit, 1dvh)), calc(130 * var(--panel-unit, 1dvh) - 222px));
+  }
+  .study .rail_note {
+    margin-top: 4px;
+    font: 400 12px/1.35 Pretendard, sans-serif;
+    max-width: none;
+  }
+  .study .folio_nav {
+    margin-top: 4px;
+  }
+  .album .album_controls {
+    padding: 7px 0 0;
+  }
+  .album .album_photos {
+    height: min(calc(54 * var(--panel-unit, 1dvh)), calc(94 * var(--panel-unit, 1dvh) - 164px));
+  }
+  .album .album_photos img {
+    height: max(54px, min(calc(54 * var(--panel-unit, 1dvh) - 110px), calc(94 * var(--panel-unit, 1dvh) - 270px)));
   }
 }

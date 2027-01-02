@@ -83,6 +83,7 @@ intro
     0,
   )
   .to("#train", { x: 5, y: 2, duration: 0.09, yoyo: true, repeat: 1 }, 1.16)
+  .to("#inside", { clipPath: "inset(0% 0%)", duration: 0.54, ease: "power2.inOut" }, 1.38)
   .to("#left", { xPercent: -100, duration: 0.54, ease: "power2.inOut" }, 1.38)
   .to("#right", { xPercent: 100, duration: 0.54, ease: "power2.inOut" }, 1.38)
   .to("#train", { scale: 4.3, duration: 0.83, ease: "power2.in" }, 1.85)

@@ -22,6 +22,9 @@ function navigation(panel, draw) {
   const track = panel.querySelector(".album_track");
   const slider = track.querySelector("input");
   slider.oninput = () => move(slider.valueAsNumber - 1);
+  for (const button of panel.querySelectorAll(".page_arrow")) {
+    button.onclick = () => move(current + Number(button.dataset.step));
+  }
   let current = 0;
   let count = 1;
   function move(index, length = count) {
@@ -75,7 +78,7 @@ function navigation(panel, draw) {
   let startTop;
   panel.ontouchstart = event => {
     startTop = panel.scrollTop;
-    origin = event.target !== slider && event.touches.length === 1 && !panel.classList.contains("actual")
+    origin = !event.target.closest(".page_arrow") && event.target !== slider && event.touches.length === 1 && !panel.classList.contains("actual")
       ? event.touches[0] : null;
   };
   // 작은 가로 화면에서는 안내 문구까지 읽은 뒤 다음 장으로 넘긴다.
@@ -111,12 +114,40 @@ full.onclick = () => actual(!inspect.classList.contains("actual"));
 inspect.onclick = event => {
   if (event.target === inspect) inspect.close();
 };
-const enlarge = navigation(inspect, index => {
+// 확대창은 경량 사본을 즉시 보여준 뒤 마지막으로 선택한 원본만 교체한다.
+let zoomVersion = 0;
+let detailTimer;
+function cancelDetail() {
+  clearTimeout(detailTimer);
+  zoomVersion++;
+}
+inspect.addEventListener("close", cancelDetail);
+const enlarge = navigation(inspect, async index => {
   actual(false);
-  const item = collection[index];
-  full.firstElementChild.src = item.src;
-  full.firstElementChild.alt = item.title;
-
+  cancelDetail();
+  const version = zoomVersion;
+  const items = collection;
+  const item = items[index];
+  const small = await prepare(item, "high");
+  if (version !== zoomVersion || !inspect.open) return;
+  // 목록에서 쓰는 이미지 요소를 옮기지 않는다.
+  const picture = small.cloneNode();
+  picture.draggable = false;
+  full.replaceChildren(picture);
+  for (const offset of [1, -1, 2, -2]) {
+    prepare(items[(index + offset + items.length) % items.length]);
+  }
+  detailTimer = setTimeout(async () => {
+    if (version !== zoomVersion || !inspect.open) return;
+    const original = new Image();
+    original.src = item.src;
+    try {
+      await original.decode();
+      if (version === zoomVersion && inspect.open) picture.src = item.src;
+    } catch {
+      // 네트워크가 느리거나 원본을 읽지 못해도 현재 작품은 유지한다.
+    }
+  }, 180);
 });
 function preview(items, index) {
   collection = items;
